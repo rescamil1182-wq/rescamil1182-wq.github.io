@@ -41,6 +41,12 @@ details p{margin-top:10px;font-size:16px}
 .cta{background:var(--ink);color:var(--bone);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:56px 0}
 .cta h2{color:var(--bone);margin:4px 0 8px;font-size:24px}.cta p{opacity:.86;font-size:15px}.cta .k{color:var(--teal-soft)}.cta a{display:inline-block;margin-top:14px;padding:13px 18px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none}.cta .p{background:var(--amber);color:var(--ink)}.cta .s{border:1px solid rgba(247,248,250,.3);color:var(--bone)}
 footer{padding:36px 0 48px;font-size:14px;color:#4a5563}footer .lema{font-family:var(--serif);font-size:22px;color:var(--ink)}footer .lema em{color:var(--amber);font-style:normal}
+.fm{margin-top:16px;display:grid;gap:12px}.fm .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{display:grid;gap:5px}.fl span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-soft)}
+.fl input{font:inherit;font-size:16px;padding:11px 12px;border-radius:6px;border:1px solid rgba(247,248,250,.28);background:var(--ink-soft);color:var(--bone)}.fl input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+.fl.err input{border-color:#E08A7A}.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;opacity:.86;line-height:1.45}.ck input{margin-top:3px;width:16px;height:16px;accent-color:var(--amber)}.ck.err{color:#F2B8AC;opacity:1}.cta .ck a{display:inline;margin:0;padding:0;font-weight:600;color:var(--bone);text-decoration:underline}
+.fm button{justify-self:start;font:inherit;font-weight:700;font-size:14px;padding:13px 18px;border-radius:6px;cursor:pointer;border:0}.fm .p{background:var(--amber);color:var(--ink)}.fm .s{background:transparent;border:1px solid rgba(247,248,250,.4);color:var(--bone)}.fm button:disabled{opacity:.6;cursor:wait}
+.st{font-size:14px;min-height:1em;margin:0}.st.e{color:#F2B8AC}.hp{position:absolute;left:-9999px}.ok h2{font-size:22px}.ok{margin-top:16px;border-left:3px solid var(--amber);padding-left:16px}
+@media (max-width:760px){.fm .dos{grid-template-columns:1fr}}
 @media (max-width:760px){h1{font-size:32px}.facts{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:8px}.figs{grid-template-columns:1fr}.cta{grid-template-columns:1fr}.w{padding:0 20px}.tabla{font-size:14px}.tabla th,.tabla td{padding:8px}}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 </style></head><body>
@@ -109,8 +115,25 @@ footer{padding:36px 0 48px;font-size:14px;color:#4a5563}footer .lema{font-family
 </div></div></section>
 
 <div class="cta" id="suscripcion">
-<div><span class="k">Cada mes</span><h2>Reciba el índice en su correo.</h2><p>La lectura nueva y la tabla de techos actualizada, el día que salen. Sin otros envíos.</p><a class="p" href="mailto:contacto@ilikanalytics.com?subject=Quiero%20recibir%20el%20%C3%8Dndice%20Ilik%20cada%20mes&amp;body=Nombre%3A%0AHospital%3A%0ACargo%3A">Suscribirme</a></div>
-<div id="revision"><span class="k">Sin costo · Hasta 10 hospitales al mes</span><h2>Revisamos su carta de aumento.</h2><p>Le indicamos qué renglones de medicamentos quedan arriba del techo y en cuáles conviene pedir una justificación. Hasta 10 productos por hospital. Antes de recibir su información firmamos un convenio de confidencialidad y dejamos por escrito cuánto tiempo la guardamos y cómo la borramos.</p><a class="s" href="mailto:contacto@ilikanalytics.com?subject=Revisi%C3%B3n%20de%20carta%20de%20aumento&amp;body=Nombre%3A%0AHospital%3A%0ACargo%3A%0ATel%C3%A9fono%3A">Solicitar la revisión</a></div>
+<div><span class="k">Cada mes</span><h2>Reciba el índice en su correo.</h2><p>La lectura nueva y la tabla de techos actualizada, el día que salen. Sin otros envíos. Puede darse de baja con un clic en cualquier correo.</p>
+<form class="fm" id="fm-sus" method="POST" action="https://zgnp-zngp.maillist-manage.com/weboptin.zc" novalidate>
+<label class="fl"><span>Correo de trabajo</span><input type="email" name="CONTACT_EMAIL" autocomplete="email" required></label>
+<label class="fl"><span>Nombre</span><input type="text" name="FIRSTNAME" autocomplete="given-name"></label>
+<label class="ck"><input type="checkbox" required><span>Acepto el <a href="../aviso-de-privacidad.pdf" target="_blank" rel="noopener">aviso de privacidad</a>. Usamos su correo solo para enviarle el índice.</span></label>
+<input type="hidden" name="submitType" value="optinCustomView"><input type="hidden" name="emailReportId" value=""><input type="hidden" name="formType" value="QuickForm"><input type="hidden" name="zx" value="13827ab8e"><input type="hidden" name="zcvers" value="3.0"><input type="hidden" name="oldListIds" value=""><input type="hidden" name="mode" value="OptinCreateView"><input type="hidden" name="zcld" value="11552880a22b44083"><input type="hidden" name="zctd" value=""><input type="hidden" name="zc_trackCode" value="ZCFORMVIEW"><input type="hidden" name="zc_formIx" value="3z89bdf6b6c1c0a11693ddeac0ec6110b4b838cc85a1385070107aa7d992d5e8d4"><input type="hidden" name="scriptless" value="yes"><input type="hidden" name="zc_spmSubmit" value="ZCSPMSUBMIT">
+<button class="p" type="submit">Suscribirme</button><p class="st" role="status"></p>
+</form></div>
+<div id="revision"><span class="k">Sin costo · Hasta 10 hospitales al mes</span><h2>Revisamos su carta de aumento.</h2><p>Le indicamos qué renglones de medicamentos quedan arriba del techo y en cuáles conviene pedir una justificación. Hasta 10 productos por hospital. Antes de recibir su información firmamos un convenio de confidencialidad y dejamos por escrito cuánto tiempo la guardamos y cómo la borramos.</p>
+<form class="fm" id="fm-rev" novalidate>
+<div class="dos"><label class="fl"><span>Nombre</span><input type="text" name="nombre" autocomplete="name" required></label><label class="fl"><span>Cargo</span><input type="text" name="cargo" autocomplete="organization-title" required></label></div>
+<label class="fl"><span>Hospital</span><input type="text" name="hospital" autocomplete="organization" required></label>
+<div class="dos"><label class="fl"><span>Correo</span><input type="email" name="email" autocomplete="email" required></label><label class="fl"><span>Teléfono</span><input type="tel" name="telefono" autocomplete="tel"></label></div>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck"><input type="checkbox" required><span>Acepto el <a href="../aviso-de-privacidad.pdf" target="_blank" rel="noopener">aviso de privacidad</a>. No adjunte la carta aquí: le escribimos para firmar el convenio primero.</span></label>
+<button class="s" type="submit">Solicitar la revisión</button><p class="st" role="status"></p>
+</form>
+<div class="ok" id="rev-ok" tabindex="-1" hidden><h2>Recibimos su solicitud.</h2><p>Le escribimos desde contacto@ilikanalytics.com para enviarle el convenio de confidencialidad. Ya firmado, nos manda la carta.</p></div>
+</div>
 </div>
 
 </main>
@@ -118,4 +141,21 @@ footer{padding:36px 0 48px;font-size:14px;color:#4a5563}footer .lema{font-family
 <p class="lema">Lo que no se mide, <em>se paga de más.</em></p>
 <p style="margin-top:10px">contacto@ilikanalytics.com · <a href="../">ilikanalytics.com</a> · <a href="../observatorio/">Observatorio</a> · <a href="../aviso-de-privacidad.pdf">Aviso de privacidad</a></p>
 </div></footer>
+<script>
+(function(){
+function chk(f){var bad=null;f.querySelectorAll('input[required]').forEach(function(i){var ok=i.type==='checkbox'?i.checked:i.checkValidity();var l=i.closest('.fl,.ck');if(l)l.classList.toggle('err',!ok);if(!ok&&!bad)bad=i;});return bad;}
+function st(f,t,e){var p=f.querySelector('.st');p.textContent=t;p.classList.toggle('e',!!e);}
+var a=document.getElementById('fm-sus');
+if(a){a.addEventListener('submit',function(ev){var b=chk(a);if(b){ev.preventDefault();st(a,'Revise los campos marcados.',true);b.focus();return;}var s=a.querySelector('[name=zc_spmSubmit]');if(s)s.remove();a.querySelector('button').disabled=true;st(a,'Enviando…');if(window.plausible)plausible('Suscripcion Indice');});}
+var r=document.getElementById('fm-rev');
+if(r){r.addEventListener('submit',function(ev){ev.preventDefault();if(r.elements.botcheck.checked)return;var b=chk(r);if(b){st(r,'Revise los campos marcados.',true);b.focus();return;}
+var g=function(n){return r.elements[n].value.trim();};var d={nombre:g('nombre'),cargo:g('cargo'),hospital:g('hospital'),email:g('email'),telefono:g('telefono')};
+var txt='Solicitud de revisión de carta de aumento (Índice Ilik)\n\nNombre: '+d.nombre+'\nCargo: '+d.cargo+'\nHospital: '+d.hospital+'\nCorreo: '+d.email+'\nTeléfono: '+d.telefono;
+var mail=function(){location.href='mailto:contacto@ilikanalytics.com?subject='+encodeURIComponent('Revisión de carta de aumento: '+d.hospital)+'&body='+encodeURIComponent(txt);st(r,'Se abrió su correo con la solicitud lista para enviar.');};
+var btn=r.querySelector('button');btn.disabled=true;st(r,'Enviando…');
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'22849ffa-acd0-4bab-a5ed-75a1703170c4',subject:'Revisión de carta de aumento: '+d.hospital,from_name:'Índice Ilik',replyto:d.email,nombre:d.nombre,cargo:d.cargo,hospital:d.hospital,email:d.email,telefono:d.telefono,message:txt,botcheck:''})})
+.then(function(x){return x.json();}).then(function(j){if(!j||!j.success)throw 0;r.hidden=true;var ok=document.getElementById('rev-ok');ok.hidden=false;ok.focus();if(window.plausible)plausible('Revision Carta');})
+.catch(function(){mail();}).then(function(){btn.disabled=false;});});}
+})();
+</script>
 </body></html>
