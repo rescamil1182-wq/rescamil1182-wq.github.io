@@ -27,6 +27,7 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 .cta h2{color:var(--bone);margin:0}.cta .bs{display:flex;gap:12px;flex-wrap:wrap}.cta a{padding:13px 18px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none}.cta .p{background:var(--amber);color:var(--ink)}.cta .s{border:1px solid rgba(247,248,250,.3);color:var(--bone)}
 @media (max-width:760px){h1{font-size:32px}.facts{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:8px}.cards{grid-template-columns:1fr}.w{padding:0 20px}}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media print{@page{size:A4;margin:14mm 13mm}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:10.6px;background:var(--bone)}.w{padding:0 4px!important;max-width:none}header,.hero{border-radius:0}header{padding:10px 0}header .w,.hero .w{padding:0 16px!important}header a.b,.cta .bs{display:none}.hero{padding:16px 0}h1{font-size:26px;margin:8px 0 10px}.facts{margin-top:12px}.facts div{padding:10px 12px}.facts b{font-size:17px}section{padding:11px 0;break-inside:avoid}.row{grid-template-columns:150px minmax(0,1fr);gap:20px}h2{font-size:15px;margin:2px 0 6px}.card{padding:11px}.card b{font-size:17px}.cards{gap:10px;margin-top:10px}.note{font-size:9px;margin-top:8px}.cta{margin:12px 0 6px;padding:12px 16px}.cta h2{font-size:15px}.print-only{display:block!important;padding:4px 4px 0!important;font-size:10px!important}}
 </style></head><body>
 <header><div class="w"><a href="../"><img src="../logo-claro.png" alt="Ilik"></a><a class="b" href="../#contacto">Solicitar diagnóstico</a></div></header>
 <div class="hero"><div class="w">
@@ -45,7 +46,8 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 </div></div></div></section>
 <section><div class="row"><span class="k">04 · Resultado</span><div><h2>Reconciliación cerrada con 0.0% de diferencia no explicada.</h2><p>Cuatro preguntas, antes sin respuesta, quedaron con una vía de solución concreta. Lo recuperable se corrige negociando, estandarizando o eligiendo mejor proveedor; fue un tercio del exceso (32.5%). Lo que es mercado no se suma al ahorro, porque inflaría el resultado.</p>
 <p class="note">Cifras de un caso real anonimizado (siete meses de compras de farmacia de un hospital privado), presentadas como efecto ilustrativo de la metodología. Millones de pesos redondeados; el 32.5% se calcula sobre cifras sin redondear.</p></div></div></section>
-<div class="cta"><h2>¿Cuánto de su gasto es compra real?</h2><div class="bs"><a class="p" href="../#contacto">Solicitar diagnóstico &rarr;</a><a class="s" href="caso-real-ilik.pdf" download>Descargar el caso en PDF</a></div></div>
+<div class="cta"><h2>¿Cuánto de su gasto es compra real?</h2><div class="bs"><a class="p" href="../#contacto">Solicitar diagnóstico &rarr;</a><a class="s" href="#pdf" onclick="window.print();return false;">Guardar o imprimir en PDF</a></div></div>
 </main>
 <p class="w print-only" style="display:none;font-size:12px;padding-bottom:20px">contacto@ilikanalytics.com · WhatsApp 331 087 4987 · ilikanalytics.com/caso-real</p>
+<script>if(location.hash==="#pdf"){window.addEventListener("load",function(){setTimeout(function(){window.print()},400)})}</script>
 </body></html>
