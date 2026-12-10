@@ -37,6 +37,18 @@
  */
 window.ILIK_ARTICULOS = [
     {
+        "slug": "indice-ilik-noviembre-2026",
+        "titulo": "Si su proveedor de medicamentos pide más de 6%, vale la pena preguntar por qué",
+        "resumen": "El precio de fábrica de los medicamentos subió 4.08% en un año. Con datos públicos de INEGI, el Índice Ilik da un techo de referencia para revisar una carta de aumento.",
+        "tema": "Índice Ilik",
+        "fecha": "2026-12-10",
+        "minutos": 7,
+        "imagen": true,
+        "imagenAlt": "Una lista de precios con un aumento de 9% queda por encima de una regla ámbar que marca el techo de referencia de 6.00% para medicamentos a doce meses.",
+        "estado": "publicado",
+        "tipo": "investigacion"
+    },
+    {
         "slug": "que-tan-comparable-es-lo-que-su-hospital-compra-en-dispositivos",
         "titulo": "Solo 7 de cada 100 registros sanitarios vigentes de dispositivos se pueden ligar a un código global con datos públicos",
         "resumen": "La base pública de COFEPRIS no tiene un campo de código de barras, y con datos públicos solo 7 de cada 100 registros vigentes se pueden ligar a uno. Qué significa para comparar proveedores.",
