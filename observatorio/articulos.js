@@ -41,7 +41,7 @@ window.ILIK_ARTICULOS = [
         "titulo": "Si su proveedor de medicamentos pide más de 6%, vale la pena preguntar por qué",
         "resumen": "El precio de fábrica de los medicamentos subió 4.08% en un año. Con datos públicos de INEGI, el Índice Ilik da un techo de referencia para revisar una carta de aumento.",
         "tema": "Índice Ilik",
-        "fecha": "2026-12-17",
+        "fecha": "2026-12-14",
         "minutos": 7,
         "imagen": true,
         "imagenAlt": "Una lista de precios con un aumento de 9% queda por encima de una regla ámbar que marca el techo de referencia de 6.00% para medicamentos a doce meses.",
