@@ -39,6 +39,10 @@ Caso real anonimizado de un hospital privado (siete meses de compras de farmacia
 
 Datos públicos e investigación propia sobre el gasto hospitalario y los medicamentos en México, con fuentes citadas y sin nombres de hospitales. Investigaciones y datos públicos comentados, con fecha y fuentes: https://ilikanalytics.com/observatorio/
 
+## Índice Ilik de Precios de Insumos
+
+Índice mensual del precio de fábrica de los medicamentos y del equipo y material médico en México, construido con el Índice Nacional de Precios Productor de INEGI. Publica techos de referencia de 1 a 24 meses para revisar cartas de aumento de proveedores, con metodología pública y datos en CSV bajo licencia CC BY 4.0. Noviembre de 2026: medicamentos +4.08% anual, techo de referencia a 12 meses 6.00%. https://ilikanalytics.com/indice-ilik/
+
 ## Fundador
 
 Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con más de ocho años al frente de la inteligencia comercial del canal hospitalario privado en la industria farmacéutica.
@@ -56,4 +60,5 @@ Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con más de ocho 
 
 - Inicio y metodología: https://ilikanalytics.com/
 - Observatorio: https://ilikanalytics.com/observatorio/
+- Índice Ilik de Precios de Insumos: https://ilikanalytics.com/indice-ilik/
 - Aviso de privacidad: https://ilikanalytics.com/aviso-de-privacidad.pdf
