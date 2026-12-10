@@ -799,6 +799,39 @@ header{transition:transform .28s var(--ease-out)}
 header.xv-hide{transform:translateY(-100%)}}
 @media (prefers-reduced-motion:reduce){.xv-act,header{transition:none}}
 .xv-step{opacity:1;color:rgba(247,248,250,.78)}.xv-step b{color:rgba(247,248,250,.85)}.xv-step.on,.xv-step.on b{color:var(--bone)}
+/* ILIK v17 · Sistema visual único: un radio, un borde, una sombra, una etiqueta */
+:root{--r-card:12px;--r-sm:6px;--bd-light:1px solid rgba(11,20,32,.10);--bd-dark:1px solid rgba(247,248,250,.12);--sh-card:0 10px 30px rgba(11,20,32,.10)}
+.xv-ent,.xv-panel,.xv-emb,.case-box,.card-fase,.obs-card,.mnet,.form-card,.sample-card,.box-card,.slat,.stage,.xv-founder{border-radius:var(--r-card)!important}
+.xv-ent,.xv-step,.btn-primary,.btn-header,.xv-act a,.case-cta a{border-radius:var(--r-sm)!important}
+.xv-ent{border:var(--bd-light);border-top:2px solid var(--teal);box-shadow:var(--sh-card)}
+.xv-ent:nth-child(3){border:var(--bd-dark);border-top:2px solid var(--amber)}
+.card-fase,.case-box,.xv-emb,.mnet{border:var(--bd-dark)}
+.card-fase.active{border-top:2px solid var(--amber)}
+.obs-card{overflow:hidden;box-shadow:var(--sh-card)}
+.meta-tag,.xv-ent-k,.xv-panel-h,.xv-emb-h,.stage-exit b,.footer-col h3{font-family:'JetBrains Mono',monospace!important;font-size:11px!important;font-weight:400!important;letter-spacing:.14em!important;text-transform:uppercase}
+/* ILIK v17 · Detalle editorial */
+.proof-num,.xv-row b,.xv-step b,.case-box .amber,.case-box .teal,.stage-n,.big-num{font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3,.xv-ent strong{text-wrap:balance}
+p{text-wrap:pretty}
+.section-intro p,.about-copy p,.case-side p,.faq-answer{max-width:68ch}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+html{hanging-punctuation:first}
+/* ILIK v17 · Fundador */
+.xv-founder{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center;background:var(--ink);color:var(--bone);padding:36px 40px;border:var(--bd-dark)}
+.xv-founder img{width:200px;height:200px;object-fit:cover;object-position:28% 22%;border-radius:var(--r-card);filter:grayscale(.15)}
+.xv-founder .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-soft)}
+.xv-founder h2{font-family:var(--serif);font-size:30px;font-weight:600;margin:8px 0 16px;color:var(--bone)}
+.xv-founder ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:var(--bd-dark);padding-top:18px}
+.xv-founder li b{display:block;font-family:var(--serif);font-size:20px;color:var(--amber);font-variant-numeric:tabular-nums}
+.xv-founder li span{font-size:13px;opacity:.8;line-height:1.45}
+.xv-founder a{color:var(--teal-soft);font-size:13px;font-weight:600}
+.xv-founder-wrap{background:var(--bone);padding:72px 0}
+@media (max-width:899px){.xv-founder{grid-template-columns:1fr;gap:20px;padding:24px}.xv-founder img{width:120px;height:120px}.xv-founder ul{grid-template-columns:1fr}.xv-founder h2{font-size:24px}.xv-founder-wrap{padding:40px 0}}
+/* ILIK v17 · Enlace al caso completo */
+.case-full{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:28px 0 0}
+.case-full a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:var(--r-sm);font-weight:600;font-size:14px;text-decoration:none}
+.case-full .p{background:var(--ink);color:var(--bone)}
+.case-full .s{border:var(--bd-light);color:var(--ink)}
 /* ILIK v16.1 · Portada completa en laptop: panel del caso en una fila y espaciado según la altura de pantalla */
 @media (min-width:900px){
 .hero-inner{padding-bottom:56px}.hero-caption{bottom:32px!important}
@@ -1123,6 +1156,7 @@ header.xv-hide{transform:translateY(-100%)}}
                 </div>
             </div>
             <p class="case-note">Cifras de un caso real anonimizado (siete meses de compras de farmacia de un hospital privado), presentadas como efecto ilustrativo de la metodología. Millones de pesos redondeados; el 32.5% se calcula sobre cifras sin redondear.</p>
+            <div class="case-full"><a class="p" href="caso-real/" data-cta="caso-completo">Ver el caso completo &rarr;</a><a class="s" href="caso-real/#pdf" data-cta="caso-pdf">Guardar el caso en PDF (1 página)</a></div>
 
             <!-- ILIK v2 · CTA intermedio: aparece justo después de la prueba más fuerte del sitio -->
             <div class="inline-cta">
@@ -1250,6 +1284,19 @@ header.xv-hide{transform:translateY(-100%)}}
     </section>
 
     <!-- CONVERSIÓN / CIERRE · ILIK v3: formulario como canal principal, WhatsApp y datos directos como alternos -->
+<!-- ILIK v17 · Quién está detrás del método -->
+<div class="xv-founder-wrap"><div class="max-w-7xl"><div class="xv-founder">
+<img src="oficina-m.webp" alt="Ricardo Rodríguez Escamilla, fundador de Ilik" width="200" height="200" loading="lazy" decoding="async">
+<div><span class="k">Quién está detrás del método</span>
+<h2>Ricardo Rodríguez Escamilla, fundador y estadístico.</h2>
+<ul>
+<li><b>8 años</b><span>en inteligencia comercial del mercado hospitalario privado, desde la perspectiva del laboratorio.</span></li>
+<li><b>Estadístico</b><span>de formación. Cada cifra se concilia contra su origen antes de llegar a un informe.</span></li>
+<li><b>7 etapas</b><span>de método propio, cada una con una condición de salida verificable.</span></li>
+</ul>
+<p style="margin-top:16px"><a href="https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/" data-cta="fundador-linkedin-franja" target="_blank" rel="noopener">Ver trayectoria en LinkedIn &rarr;</a></p>
+</div></div></div></div>
+
     <section id="contacto" class="conversion-section">
         <div class="max-w-7xl">
             <h2 class="conversion-title font-serif">Empiece con un export de su Kardex.</h2>
