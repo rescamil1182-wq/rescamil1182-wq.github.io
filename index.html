@@ -985,7 +985,71 @@ html.v19-anim .v19-rv.is-in{opacity:1;transform:none}
 @media print{html.v19-anim .v19-rv{opacity:1!important;transform:none!important}html.v19 .sample-card .hbars,html.v19 .sample-card .capas,html.v19 .sample-card .next-step{display:block!important}}
 </style>
 <script>document.documentElement.classList.add('v19')</script>
+<style>/* ILIK v19.1 · Criterio clínico: tarjeta oscura con el emparejamiento rechazado y las dos rutas animadas */
+.cx{position:relative;background:var(--ink);color:var(--bone);border:var(--bd-dark,1px solid rgba(247,248,250,.12));border-radius:var(--r-card,12px);padding:32px 32px 28px;box-shadow:var(--sh-card,0 24px 48px rgba(11,20,32,.18));overflow:hidden}
+.cx::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,rgba(201,138,59,.10),transparent 60%);pointer-events:none}
+.cx>*{position:relative}
+.cx .pair{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;margin-bottom:12px}
+.cx .pair .side{background:var(--ink-soft);border:1px solid rgba(247,248,250,.12);border-radius:var(--r-sm,6px);padding:18px 12px;color:var(--bone);height:100%;display:flex;flex-direction:column;justify-content:center}
+.cx .pair .side small{color:var(--teal-soft);opacity:1}
+.cx .pair .side strong{color:var(--bone)}
+.cx .pair .neq{box-shadow:0 0 0 6px rgba(201,138,59,.16)}
+.cx .pair-caption{color:var(--bone);opacity:.72;margin:0 auto 6px;max-width:none;text-align:center}
+.cx-node{display:flex;justify-content:center;margin-top:18px}
+.cx-node span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);border:1px solid rgba(247,248,250,.28);border-radius:999px;padding:7px 14px;background:var(--ink)}
+.cx-lines{display:block;width:100%;height:46px;overflow:visible}
+.cx-lines path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.cx-lines .b{stroke:rgba(247,248,250,.16)}
+.cx-lines .f{stroke-dasharray:3 7;opacity:.35;transition:opacity .4s}
+.cx-lines .f0{stroke:var(--teal-soft)}.cx-lines .f1{stroke:var(--amber)}
+.cx .routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cx .route{display:flex;flex-direction:column;align-items:stretch;gap:8px;cursor:pointer;border-radius:var(--r-sm,6px);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s}
+.cx .route .from{border:1px solid rgba(247,248,250,.16);color:var(--bone);font-size:14px;padding:12px 14px;border-radius:var(--r-sm,6px);text-align:center;display:flex;align-items:center;justify-content:center;min-height:calc(2.7em + 24px)}
+.cx .route .arrow{transform:rotate(90deg);color:var(--teal-soft);line-height:1;align-self:center}
+.cx .route:nth-child(2) .arrow{color:var(--amber)}
+.cx .route .to{font-size:15px;padding:14px;border-radius:var(--r-sm,6px);flex:1 1 auto;display:flex;align-items:center}
+.cx .route .to.teal{background:var(--teal);color:#fff}
+.cx .route .to.ink{background:var(--ink-soft);color:var(--bone);border:1px solid var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
+.cx .route:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.cx.hl-0 .f0,.cx.hl-1 .f1{opacity:1}
+.cx.hl-0 .route:nth-child(2) .from,.cx.hl-0 .route:nth-child(2) .arrow,.cx.hl-1 .route:nth-child(1) .from,.cx.hl-1 .route:nth-child(1) .arrow{opacity:.55}
+.cx .route .from,.cx .route .arrow{transition:opacity .4s}
+.cx.hl-0 .route:nth-child(1),.cx.hl-1 .route:nth-child(2){transform:translateY(-3px)}
+@media (max-width:640px){
+.cx{padding:22px 16px 20px}
+.cx .pair{gap:6px}
+.cx .pair .side{padding:14px 13px}
+.cx .pair .side small{font-size:9.5px;letter-spacing:.1em}
+.cx .pair .side strong{font-size:16px;line-height:1.2}
+.cx .pair .neq{width:34px;height:34px;font-size:18px}
+.cx .routes{gap:10px}
+.cx .route .from{font-size:13px;padding:10px}
+.cx .route .to{font-size:14px;padding:12px 10px;line-height:1.3}
+}
+/* Movimiento: el modelo los empareja, el criterio los separa; luego fluyen las dos rutas */
+html.v19-anim .cx .f{animation:cxFlow 1.1s linear infinite;animation-play-state:paused}
+html.v19-anim .cx.is-live .f{animation-play-state:running}
+@keyframes cxFlow{to{stroke-dashoffset:-10}}
+html.v19-anim .cx:not(.is-play) .pair .side:first-child{transform:translateX(18px);opacity:.4}
+html.v19-anim .cx:not(.is-play) .pair .side:last-child{transform:translateX(-18px);opacity:.4}
+html.v19-anim .cx:not(.is-play) .pair .neq{transform:scale(0)}
+html.v19-anim .cx:not(.is-play) .pair-caption,html.v19-anim .cx:not(.is-play) .cx-node,html.v19-anim .cx:not(.is-play) .cx-lines,html.v19-anim .cx:not(.is-play) .route{opacity:0;transform:translateY(10px)}
+html.v19-anim .cx.is-play .pair .side{animation:cxPush .9s cubic-bezier(.22,1,.36,1) both}
+html.v19-anim .cx.is-play .pair .side:last-child{animation-name:cxPushR}
+html.v19-anim .cx.is-play .pair .neq{animation:cxSeal .55s cubic-bezier(.34,1.56,.64,1) .45s both}
+html.v19-anim .cx.is-play .pair-caption{animation:cxUp .6s ease .9s both}
+html.v19-anim .cx.is-play .cx-node{animation:cxUp .5s ease 1.2s both}
+html.v19-anim .cx.is-play .cx-lines{animation:cxUp .5s ease 1.4s both}
+html.v19-anim .cx.is-play .route:nth-child(1){animation:cxUp .55s ease 1.6s backwards}
+html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s backwards}
+@keyframes cxPush{0%{transform:translateX(18px);opacity:.4}45%{transform:translateX(26px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes cxPushR{0%{transform:translateX(-18px);opacity:.4}45%{transform:translateX(-26px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes cxSeal{0%{transform:scale(0) rotate(-20deg)}100%{transform:none}}
+@keyframes cxUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media print{.cx *{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
 </head>
+
 <body>
 
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -1182,13 +1246,15 @@ html.v19-anim .v19-rv.is-in{opacity:1;transform:none}
                     <p>Probamos sugerir sustituciones automáticas por precio. El modelo emparejaba antibióticos de reserva con antibióticos de primera línea: más barato en el papel, inválido en la clínica.</p>
                     <p>Desde entonces, cada hallazgo se enruta según quién debe decidir. Ilik aporta la evidencia; la decisión clínica es del comité.</p>
                 </div>
-                <div>
+                <div class="cx" data-cx>
                     <div class="pair" role="img" aria-label="Un antibiótico de reserva no equivale a uno de primera línea">
                         <div class="side"><small>Antibiótico</small><strong>de reserva</strong></div>
                         <div class="neq" aria-hidden="true">&ne;</div>
                         <div class="side"><small>Antibiótico</small><strong>de primera línea</strong></div>
                     </div>
                     <p class="pair-caption">Cuesta menos, pero clínicamente no son intercambiables.</p>
+                    <div class="cx-node"><span>Hallazgo</span></div>
+                    <svg class="cx-lines" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M50 0V18H25V46M50 18H75V46"/><path class="f f0" d="M50 0V18H25V46"/><path class="f f1" d="M50 0V18H75V46"/></svg>
                     <div class="routes">
                         <div class="route"><span class="from">Insumos no clínicos</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="to teal">Comparación directa de precio</span></div>
                         <div class="route"><span class="from">Medicamentos e implantes</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="to ink">Revisión del comité clínico</span></div>
@@ -2094,5 +2160,28 @@ function rvq(){if(!rvt){rvt=true;setTimeout(rvAbove,120)}}
 window.addEventListener('scroll',rvq,{passive:true});window.addEventListener('hashchange',rvAbove);
 }catch(e){document.documentElement.classList.remove('v19-anim','v19')}})();
 </script>
+<script>/* ILIK v19.1 · Criterio clínico: secuencia al aparecer y rutas que se iluminan por turnos */
+(function(){try{
+var cx=document.querySelector('[data-cx]');if(!cx)return;
+Array.prototype.forEach.call(cx.querySelectorAll('.v19-rv'),function(e){e.classList.remove('v19-rv')});
+var routes=cx.querySelectorAll('.route'),auto=null,user=false;
+function hl(i){cx.classList.remove('hl-0','hl-1');if(i>=0)cx.classList.add('hl-'+i)}
+Array.prototype.forEach.call(routes,function(r,i){
+ r.addEventListener('mouseenter',function(){user=true;hl(i)});
+ r.addEventListener('click',function(){user=true;hl(i)});
+});
+cx.addEventListener('mouseleave',function(){user=false});
+var anim=document.documentElement.classList.contains('v19-anim');
+if(!anim||!('IntersectionObserver' in window)){cx.classList.add('is-play');return}
+var k=0,played=false;
+new IntersectionObserver(function(en){var vis=en[0].isIntersecting;
+ if(vis&&!played){played=true;cx.classList.add('is-play');setTimeout(function(){hl(0)},2300)}
+ cx.classList.toggle('is-live',vis);
+ clearInterval(auto);
+ if(vis){auto=setInterval(function(){if(user)return;k=1-k;hl(k)},3200)}
+},{threshold:.35}).observe(cx);
+}catch(e){var c=document.querySelector('[data-cx]');if(c)c.classList.add('is-play')}})();
+</script>
 </body>
+
 </html>
