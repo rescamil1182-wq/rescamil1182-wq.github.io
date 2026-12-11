@@ -835,6 +835,62 @@ html{hanging-punctuation:first}
 /* ILIK v17.1 · Fondos alternados a todo lo ancho: el color llega al borde de la pantalla y el texto conserva su margen */
 #metodologia,#caso,#trabajo{box-shadow:0 0 0 100vmax var(--xv-bg);clip-path:inset(0 -100vmax)}
 #metodologia{--xv-bg:var(--bone)}#caso{--xv-bg:var(--bone-dim)}#trabajo{--xv-bg:#fff}
+/* ILIK v18 · Nosotros: propósito, origen, principios y fundador */
+.nx{display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+.nx>*,.nx-top>*{min-width:0}
+.nx-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.nx-k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
+.nx-h{font-family:var(--serif);font-size:46px;line-height:1.08;font-weight:600;color:var(--ink);margin:12px 0 16px;text-wrap:balance}
+.nx-h em{font-style:italic;font-weight:400;color:var(--amber-text)}
+.nx-sub{font-size:18px;line-height:1.55;color:var(--ink);opacity:.85;max-width:52ch}
+.nx-def{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:26px;padding-top:18px;border-top:var(--bd-light)}
+.nx-def .t{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--ink);line-height:1}
+.nx-def .m{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
+.nx-def .v{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--amber-text)}
+.nx-lens{border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card);border:var(--bd-dark)}
+.nx-lens-svg{display:block;width:100%;height:auto}
+.nx-time{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;margin:0;padding:0}
+.nx-time li{position:relative;background:#fff;border:var(--bd-light);border-radius:var(--r-card);padding:22px 22px 20px}
+.nx-time .n{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--amber-text);text-transform:uppercase}
+.nx-time h3{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.25;margin:8px 0 8px;color:var(--ink)}
+.nx-time p{font-size:14.5px;line-height:1.55;color:var(--ink);opacity:.85}
+.nx-time li+li::before{content:"";position:absolute;left:-17px;top:34px;width:16px;height:2px;background:var(--amber)}
+.nx-pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nx-pr div{border-top:2px solid var(--teal);padding:18px 4px 0}
+.nx-pr svg{width:28px;height:28px;color:var(--teal-text)}
+.nx-pr h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:10px 0 6px;color:var(--ink)}
+.nx-pr p{font-size:14.5px;line-height:1.55;color:var(--ink);opacity:.85}
+.nx-blk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.nx-f{display:grid;grid-template-columns:180px minmax(0,1fr);gap:36px;align-items:start;background:var(--ink);color:var(--bone);padding:32px 36px;border:var(--bd-dark);border-radius:var(--r-card)}
+.nx-f img{width:180px;height:180px;object-fit:cover;object-position:28% 22%;border-radius:var(--r-card)}
+.nx-f .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-soft)}
+.nx-f h3{font-family:var(--serif);font-size:28px;font-weight:600;margin:8px 0 16px;color:var(--bone)}
+.nx-f ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:var(--bd-dark);padding:16px 0 0;margin:0}
+.nx-f li b{display:block;font-family:var(--serif);font-size:20px;color:var(--amber);font-variant-numeric:tabular-nums}
+.nx-f li span{font-size:13px;opacity:.82;line-height:1.45}
+.nx-f .lk{display:inline-block;margin-top:16px;color:var(--teal-soft);font-size:13px;font-weight:600}
+.nx-story{margin-top:18px;border-top:var(--bd-dark);padding-top:14px}
+.nx-story summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--bone)}
+.nx-story summary::-webkit-details-marker{display:none}
+.nx-story summary::after{content:" +";color:var(--amber)}.nx-story[open] summary::after{content:" −"}
+.nx-story h4{font-family:var(--serif);font-size:20px;font-weight:600;margin:16px 0 10px;color:var(--bone)}
+.nx-story p{font-size:15px;line-height:1.65;opacity:.88;max-width:68ch;margin-top:10px}
+.nx-story .vn{margin-top:16px;font-size:13px;opacity:.75}
+@media (max-width:899px){
+.nx{gap:40px}.nx-top{grid-template-columns:minmax(0,1fr);gap:28px}.nx-h{font-size:31px}.nx-sub{font-size:16.5px}
+.nx-time{grid-template-columns:minmax(0,1fr);gap:12px;padding-left:18px;border-left:2px solid var(--amber)}
+.nx-time li{padding:16px 18px}.nx-time li+li::before{display:none}
+.nx-time li::after{content:"";position:absolute;left:-26px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bone-dim);border:2px solid var(--amber)}
+.nx-time h3{font-size:18px;margin:6px 0}
+.nx-pr{grid-template-columns:minmax(0,1fr);gap:18px}
+.nx-pr div{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;padding-top:14px}
+.nx-pr svg{grid-row:1/3;margin-top:2px}.nx-pr h3{margin:0 0 4px;font-size:18px}
+.nx-f{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px}.nx-f img{width:112px;height:112px}.nx-f h3{font-size:23px}.nx-f ul{grid-template-columns:minmax(0,1fr);gap:12px}}
+#nosotros .about-bg-logo{opacity:.05}
+/* ILIK v18 · Caso: el embudo como único resumen en la portada */
+.xv-emb .xv-emb-t{font-family:var(--serif);font-size:26px;font-weight:600;margin:8px 0 22px;color:var(--bone);text-wrap:balance}
+@media (max-width:899px){.xv-emb .xv-emb-t{font-size:21px}}
+#caso .case-note{margin-top:4px}
 /* ILIK v16.1 · Portada completa en laptop: panel del caso en una fila y espaciado según la altura de pantalla */
 @media (min-width:900px){
 .hero-inner{padding-bottom:56px}.hero-caption{bottom:32px!important}
@@ -944,7 +1000,7 @@ html{hanging-punctuation:first}
 <div class="xv-entradas"><div class="max-w-7xl xv-ent-grid">
 <a class="xv-ent" href="#resolver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M9.2 9.3c0-1 .8-1.7 1.8-1.7s1.8.7 1.8 1.6c0 1.2-1.8 1.3-1.8 2.6M11 14.2v.3"/></svg><span class="xv-ent-k">Qué resolvemos</span><strong>Seis preguntas que su Kardex no contesta solo.</strong><span class="xv-ent-go">Ver las seis &rarr;</span></a>
 <a class="xv-ent" href="#metodologia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h4M14 12h4"/></svg><span class="xv-ent-k">Metodología</span><strong>Siete etapas, cada una con una condición de salida.</strong><span class="xv-ent-go">Ver el método &rarr;</span></a>
-<a class="xv-ent" href="#caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M7 10h10M10 15h4M11.2 20h1.6"/></svg><span class="xv-ent-k">Caso real</span><strong>$169.9M en Kardex. Solo $80.3M eran compra real.</strong><span class="xv-ent-go">Ver el caso &rarr;</span></a>
+<a class="xv-ent" href="#caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M7 10h10M10 15h4M11.2 20h1.6"/></svg><span class="xv-ent-k">Caso real</span><strong>Un caso real, de punta a punta.</strong><span class="xv-ent-go">Ver el caso &rarr;</span></a>
 <a class="xv-ent" href="observatorio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="xv-ent-k">Observatorio</span><strong>Datos públicos e investigación propia sobre el gasto hospitalario.</strong><span class="xv-ent-go">Ver publicaciones &rarr;</span></a>
 </div></div>
 
@@ -968,27 +1024,62 @@ html{hanging-punctuation:first}
             <div class="section-header-meta">
                 <span class="meta-tag">Nosotros</span>
             </div>
-            <div class="about-grid">
-                <div class="definition">
-                    <span class="term">Ilik</span>
-                    <span class="term-meta">Maya yucateco &middot; verbo</span>
-                    <span class="meaning">ver, observar, mirar.</span>
-                    <img class="definition-mark" src="marca-agua.png" alt="" aria-hidden="true"> <!-- ILIK v7: firma oficial -->
+            <!-- ILIK v18 · Nosotros: propósito, origen, principios y fundador -->
+            <div class="nx">
+                <div class="nx-top">
+                    <div>
+                        <span class="nx-k">Nuestro propósito</span>
+                        <h2 class="nx-h">Que un hospital negocie con <em>evidencia</em>, no con intuición.</h2>
+                        <p class="nx-sub">Ilik nació de una base de consumos que nadie podía leer. Hoy identificamos las fugas y las oportunidades reales en sus datos y le presentamos la estrategia para materializarlas en su operación.</p>
+                        <div class="nx-def"><span class="t">Ilik</span><span class="m">Maya yucateco &middot; verbo</span><span class="v">ver, observar, mirar.</span></div>
+                    </div>
+                    <figure class="nx-lens"><svg class="nx-lens-svg" viewBox="0 0 520 340" role="img" aria-label="Ilustración: renglones de Kardex en desorden que, al pasar por un lente, se vuelven una lectura ordenada"><defs><filter id="nxBlur"><feGaussianBlur stdDeviation="1.4"/></filter><clipPath id="nxClip"><circle cx="250" cy="176" r="92"/><rect x="250" y="0" width="270" height="340"/></clipPath><mask id="nxMask"><rect width="520" height="340" fill="#fff"/><circle cx="250" cy="176" r="92" fill="#000"/><rect x="250" y="0" width="270" height="340" fill="#000"/></mask></defs><rect width="520" height="340" rx="12" fill="#0B1420"/><g fill="#F7F8FA" fill-opacity=".3" filter="url(#nxBlur)" mask="url(#nxMask)"><rect x="54" y="61" width="73" height="3"/><rect x="149" y="61" width="46" height="3"/><rect x="209" y="61" width="29" height="3"/><rect x="261" y="61" width="58" height="3"/><rect x="332" y="60" width="24" height="3"/><rect x="373" y="59" width="27" height="3"/><rect x="409" y="60" width="56" height="3"/><rect x="65" y="72" width="59" height="3"/><rect x="132" y="74" width="71" height="3"/><rect x="213" y="72" width="21" height="3"/><rect x="248" y="72" width="74" height="3"/><rect x="330" y="73" width="67" height="3"/><rect x="415" y="74" width="46" height="3"/><rect x="475" y="72" width="51" height="3"/><rect x="57" y="87" width="18" height="3"/><rect x="85" y="87" width="47" height="3"/><rect x="148" y="87" width="44" height="3"/><rect x="202" y="86" width="63" height="3"/><rect x="283" y="85" width="66" height="3"/><rect x="373" y="85" width="36" height="3"/><rect x="419" y="85" width="54" height="3"/><rect x="32" y="99" width="72" height="3"/><rect x="124" y="98" width="22" height="3"/><rect x="154" y="98" width="31" height="3"/><rect x="194" y="99" width="48" height="3"/><rect x="262" y="98" width="44" height="3"/><rect x="320" y="100" width="67" height="3"/><rect x="403" y="98" width="39" height="3"/><rect x="459" y="98" width="39" height="3"/><rect x="33" y="111" width="26" height="3"/><rect x="70" y="111" width="18" height="3"/><rect x="110" y="112" width="69" height="3"/><rect x="192" y="113" width="61" height="3"/><rect x="267" y="113" width="46" height="3"/><rect x="327" y="111" width="64" height="3"/><rect x="412" y="112" width="59" height="3"/><rect x="51" y="124" width="44" height="3"/><rect x="103" y="126" width="35" height="3"/><rect x="155" y="124" width="74" height="3"/><rect x="243" y="125" width="29" height="3"/><rect x="283" y="124" width="20" height="3"/><rect x="317" y="125" width="46" height="3"/><rect x="371" y="126" width="67" height="3"/><rect x="456" y="125" width="71" height="3"/><rect x="30" y="137" width="22" height="3"/><rect x="66" y="139" width="55" height="3"/><rect x="136" y="139" width="18" height="3"/><rect x="173" y="139" width="41" height="3"/><rect x="236" y="139" width="26" height="3"/><rect x="285" y="139" width="71" height="3"/><rect x="368" y="138" width="73" height="3"/><rect x="454" y="137" width="58" height="3"/><rect x="40" y="152" width="70" height="3"/><rect x="125" y="150" width="64" height="3"/><rect x="202" y="152" width="65" height="3"/><rect x="281" y="151" width="61" height="3"/><rect x="365" y="150" width="56" height="3"/><rect x="442" y="150" width="21" height="3"/><rect x="474" y="152" width="20" height="3"/><rect x="41" y="165" width="65" height="3"/><rect x="126" y="164" width="34" height="3"/><rect x="183" y="165" width="36" height="3"/><rect x="232" y="165" width="77" height="3"/><rect x="319" y="163" width="26" height="3"/><rect x="368" y="165" width="53" height="3"/><rect x="431" y="163" width="35" height="3"/><rect x="27" y="177" width="22" height="3"/><rect x="70" y="176" width="46" height="3"/><rect x="125" y="176" width="20" height="3"/><rect x="162" y="178" width="41" height="3"/><rect x="215" y="177" width="23" height="3"/><rect x="250" y="177" width="75" height="3"/><rect x="343" y="178" width="60" height="3"/><rect x="427" y="176" width="55" height="3"/><rect x="27" y="190" width="48" height="3"/><rect x="92" y="189" width="79" height="3"/><rect x="179" y="191" width="56" height="3"/><rect x="245" y="189" width="48" height="3"/><rect x="310" y="189" width="38" height="3"/><rect x="358" y="190" width="22" height="3"/><rect x="399" y="189" width="65" height="3"/><rect x="476" y="190" width="68" height="3"/><rect x="31" y="203" width="61" height="3"/><rect x="102" y="203" width="73" height="3"/><rect x="183" y="203" width="73" height="3"/><rect x="264" y="204" width="57" height="3"/><rect x="341" y="204" width="42" height="3"/><rect x="391" y="202" width="56" height="3"/><rect x="457" y="204" width="23" height="3"/><rect x="42" y="216" width="74" height="3"/><rect x="134" y="217" width="42" height="3"/><rect x="198" y="216" width="46" height="3"/><rect x="254" y="217" width="51" height="3"/><rect x="313" y="217" width="37" height="3"/><rect x="360" y="215" width="48" height="3"/><rect x="423" y="217" width="79" height="3"/><rect x="57" y="230" width="67" height="3"/><rect x="147" y="228" width="34" height="3"/><rect x="200" y="228" width="37" height="3"/><rect x="251" y="228" width="51" height="3"/><rect x="320" y="229" width="60" height="3"/><rect x="403" y="228" width="75" height="3"/><rect x="51" y="242" width="60" height="3"/><rect x="125" y="242" width="58" height="3"/><rect x="197" y="241" width="74" height="3"/><rect x="291" y="243" width="32" height="3"/><rect x="341" y="241" width="31" height="3"/><rect x="384" y="242" width="49" height="3"/><rect x="442" y="241" width="63" height="3"/><rect x="36" y="255" width="25" height="3"/><rect x="84" y="254" width="35" height="3"/><rect x="140" y="256" width="42" height="3"/><rect x="206" y="256" width="49" height="3"/><rect x="273" y="256" width="63" height="3"/><rect x="358" y="254" width="38" height="3"/><rect x="405" y="256" width="35" height="3"/><rect x="449" y="256" width="61" height="3"/><rect x="62" y="268" width="40" height="3"/><rect x="110" y="267" width="59" height="3"/><rect x="189" y="267" width="47" height="3"/><rect x="244" y="268" width="67" height="3"/><rect x="326" y="267" width="67" height="3"/><rect x="402" y="269" width="80" height="3"/><rect x="54" y="282" width="24" height="3"/><rect x="97" y="280" width="79" height="3"/><rect x="190" y="281" width="30" height="3"/><rect x="236" y="282" width="29" height="3"/><rect x="273" y="281" width="66" height="3"/><rect x="348" y="280" width="29" height="3"/><rect x="393" y="281" width="67" height="3"/><rect x="58" y="293" width="57" height="3"/><rect x="135" y="295" width="72" height="3"/><rect x="222" y="294" width="23" height="3"/><rect x="265" y="294" width="26" height="3"/><rect x="313" y="295" width="30" height="3"/><rect x="351" y="295" width="42" height="3"/><rect x="417" y="294" width="68" height="3"/><rect x="46" y="306" width="59" height="3"/><rect x="116" y="308" width="64" height="3"/><rect x="191" y="306" width="31" height="3"/><rect x="242" y="306" width="80" height="3"/><rect x="339" y="307" width="52" height="3"/><rect x="407" y="308" width="76" height="3"/></g><g clip-path="url(#nxClip)"><rect x="180" y="60" width="230" height="4" rx="2" fill="#C98A3B"/><rect x="180" y="73" width="226" height="4" rx="2" fill="#C98A3B"/><rect x="180" y="86" width="219" height="4" rx="2" fill="#C98A3B"/><rect x="180" y="99" width="214" height="4" rx="2" fill="#C9DAD5"/><rect x="180" y="112" width="210" height="4" rx="2" fill="#C9DAD5"/><rect x="180" y="125" width="202" height="4" rx="2" fill="#C9DAD5"/><rect x="180" y="138" width="199" height="4" rx="2" fill="#C9DAD5"/><rect x="180" y="151" width="197" height="4" rx="2" fill="#C9DAD5"/><rect x="180" y="164" width="179" height="4" rx="2" fill="#C9DAD5"/><rect x="180" y="177" width="177" height="4" rx="2" fill="#5D6672"/><rect x="180" y="190" width="175" height="4" rx="2" fill="#5D6672"/><rect x="180" y="203" width="160" height="4" rx="2" fill="#5D6672"/><rect x="180" y="216" width="145" height="4" rx="2" fill="#5D6672"/><rect x="180" y="229" width="134" height="4" rx="2" fill="#5D6672"/><rect x="180" y="242" width="125" height="4" rx="2" fill="#5D6672"/><rect x="180" y="255" width="111" height="4" rx="2" fill="#5D6672"/><rect x="180" y="268" width="106" height="4" rx="2" fill="#5D6672"/><rect x="180" y="281" width="99" height="4" rx="2" fill="#5D6672"/><rect x="180" y="294" width="98" height="4" rx="2" fill="#5D6672"/><rect x="180" y="307" width="97" height="4" rx="2" fill="#5D6672"/></g><circle cx="250" cy="176" r="92" fill="none" stroke="#C9DAD5" stroke-width="2"/><circle cx="250" cy="176" r="100" fill="none" stroke="#C9DAD5" stroke-opacity=".25"/><text x="26" y="34" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.6" fill="#F7F8FA" fill-opacity=".55">KARDEX EN CRUDO</text><text x="494" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.6" fill="#C9DAD5">LECTURA ILIK</text></svg></figure>
                 </div>
-                <div class="about-copy">
-                    <h2 class="lead">Ilik nació de una base de consumos que nadie podía leer.</h2>
-                    <!-- ILIK v7: voz del fundador, en sus palabras -->
-                    <p>Durante ocho años trabajé desde la perspectiva del laboratorio en el mercado hospitalario privado. En una ocasión, un hospital compartió su historial de consumos para que le presentara una oferta de valor. Entre líneas, el mensaje casi siempre era el mismo: «mejórame el precio». Para diseñar una propuesta ganar-ganar, el objetivo del laboratorio era claro: asegurar la penetración del catálogo, balancear el mix precio-volumen y, en consecuencia, maximizar el share of wallet frente al hospital.</p>
-                    <p>Al adentrarme en la información, la taxonomía era prácticamente inexistente. Entre cientos de miles de registros en crudo, identificar una oportunidad o proponer una eficiencia operativa era técnicamente imposible.</p>
-                    <p>Ahí entendí que, a veces, el volumen de información es tan abrumador que los mismos hospitales pierden la visibilidad real de lo que compran. De la necesidad de resolver eso nació Ilik.</p>
-                    <p>No entrego reportes genéricos ni dashboards que no cambian ninguna decisión. Identifico las fugas y las oportunidades reales en sus datos y le presento la estrategia para materializarlas en su operación.</p>
-                    <p>Hay cosas que no negocio: nunca voy a mentir, inflar un indicador o inventar un resultado, y su información es confidencial sin excepción.</p>
-                    <p>Hoy ese conocimiento trabaja del otro lado de la mesa: lo uso para que un hospital negocie con evidencia, no con intuición.</p>
-                    <p class="founder-sign">Ricardo Rodríguez Escamilla, fundador</p>
-                    <p class="founder-link"><a data-cta="fundador-linkedin" href="https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/" target="_blank" rel="noopener">Ver trayectoria en LinkedIn &rarr;</a></p>
-                    <p class="vertical-note"><span class="tag">Primer vertical</span><span>Hospitales privados en México, por la experiencia reciente de su fundador: más de ocho años al frente de la inteligencia comercial del canal hospitalario privado en la industria farmacéutica.</span></p>
+
+                <div>
+                    <div class="nx-blk-h"><span class="nx-k">De dónde viene Ilik</span></div>
+                    <ol class="nx-time">
+                        <li><span class="n">01 &middot; Origen</span><h3>Del lado del laboratorio</h3><p>Durante ocho años trabajé desde la perspectiva del laboratorio en el mercado hospitalario privado.</p></li>
+                        <li><span class="n">02 &middot; El problema</span><h3>La base que nadie podía leer</h3><p>Entre cientos de miles de registros en crudo, identificar una oportunidad o proponer una eficiencia operativa era técnicamente imposible.</p></li>
+                        <li><span class="n">03 &middot; Ilik</span><h3>Del otro lado de la mesa</h3><p>Los mismos hospitales pierden la visibilidad real de lo que compran. De la necesidad de resolver eso nació Ilik.</p></li>
+                    </ol>
+                </div>
+
+                <div>
+                    <div class="nx-blk-h"><span class="nx-k">Lo que no negociamos</span></div>
+                    <div class="nx-pr">
+                        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8 11h6M11 8v6"/></svg><h3>Evidencia, no intuición</h3><p>No entregamos reportes genéricos ni dashboards que no cambian ninguna decisión.</p></div>
+                        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-5"/></svg><h3>Cifras que no se inflan</h3><p>Nunca vamos a mentir, inflar un indicador o inventar un resultado.</p></div>
+                        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg><h3>Confidencial, sin excepción</h3><p>Su información es confidencial. Antes de recibir cualquier archivo firmamos un Convenio de Confidencialidad.</p></div>
+                    </div>
+                </div>
+
+                <div class="nx-f">
+                    <img src="oficina-m.webp" alt="Ricardo Rodríguez Escamilla, fundador de Ilik" width="180" height="180" loading="lazy" decoding="async">
+                    <div>
+                        <span class="k">Quién está detrás del método</span>
+                        <h3>Ricardo Rodríguez Escamilla, fundador y estadístico.</h3>
+                        <ul>
+                            <li><b>8 años</b><span>en inteligencia comercial del mercado hospitalario privado, desde la perspectiva del laboratorio.</span></li>
+                            <li><b>Estadístico</b><span>de formación. Cada cifra se concilia contra su origen antes de llegar a un informe.</span></li>
+                            <li><b>7 etapas</b><span>de método propio, cada una con una condición de salida verificable.</span></li>
+                        </ul>
+                        <a class="lk" data-cta="fundador-linkedin" href="https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/" target="_blank" rel="noopener">Ver trayectoria en LinkedIn &rarr;</a>
+                        <details class="nx-story"><summary>Leer la historia completa</summary>
+                            <h4>Ilik nació de una base de consumos que nadie podía leer.</h4>
+                            <p>Durante ocho años trabajé desde la perspectiva del laboratorio en el mercado hospitalario privado. En una ocasión, un hospital compartió su historial de consumos para que le presentara una oferta de valor. Entre líneas, el mensaje casi siempre era el mismo: «mejórame el precio». Para diseñar una propuesta ganar-ganar, el objetivo del laboratorio era claro: asegurar la penetración del catálogo, balancear el mix precio-volumen y, en consecuencia, maximizar el share of wallet frente al hospital.</p>
+                            <p>Al adentrarme en la información, la taxonomía era prácticamente inexistente. Entre cientos de miles de registros en crudo, identificar una oportunidad o proponer una eficiencia operativa era técnicamente imposible.</p>
+                            <p>Ahí entendí que, a veces, el volumen de información es tan abrumador que los mismos hospitales pierden la visibilidad real de lo que compran. De la necesidad de resolver eso nació Ilik.</p>
+                            <p>No entrego reportes genéricos ni dashboards que no cambian ninguna decisión. Identifico las fugas y las oportunidades reales en sus datos y le presento la estrategia para materializarlas en su operación.</p>
+                            <p>Hay cosas que no negocio: nunca voy a mentir, inflar un indicador o inventar un resultado, y su información es confidencial sin excepción.</p>
+                            <p>Hoy ese conocimiento trabaja del otro lado de la mesa: lo uso para que un hospital negocie con evidencia, no con intuición.</p>
+                            <p class="vn"><strong>Primer vertical.</strong> Hospitales privados en México, por la experiencia reciente de su fundador: más de ocho años al frente de la inteligencia comercial del canal hospitalario privado en la industria farmacéutica.</p>
+                            <p>Ricardo Rodríguez Escamilla, fundador</p>
+                        </details>
+                    </div>
                 </div>
             </div>
+
 
         </div>
     </section>
@@ -1096,7 +1187,7 @@ html{hanging-punctuation:first}
             <!-- ILIK v16 · Embudo del caso -->
 <div class="xv-emb">
 <span class="xv-emb-h">El caso en cuatro pasos</span>
-<h3>De $169.9M movidos a $2.3M recuperables.</h3>
+<h2 class="xv-emb-t">De $169.9M movidos a $2.3M recuperables.</h2>
 <div class="xv-steps">
 <button class="xv-step" aria-pressed="false" data-p="266,330 renglones revisados en 9 hojas y 7 meses, antes de tocar un número."><i>01</i><b>$169.9M</b><span>movidos en Kardex</span><div class="xv-bar"><div style="width:100%;background:#E7E9ED"></div></div></button>
 <button class="xv-step on" aria-pressed="true" data-p="Solo 47.3% era compra real. El 52.7% restante eran traslados entre almacenes, consumo y ajustes que inflaban el gasto."><i>02</i><b>$80.3M</b><span>eran compra real</span><div class="xv-bar"><div style="width:47.3%;background:#C9DAD5"></div></div></button>
@@ -1104,61 +1195,9 @@ html{hanging-punctuation:first}
 <button class="xv-step" aria-pressed="false" data-p="El resto era cambio de precio en el tiempo: inflación, tipo de cambio, desabasto. Se explica, pero no se recupera."><i>04</i><b>$2.3M</b><span>se podían recuperar</span><div class="xv-bar"><div style="width:1.4%;background:#C98A3B"></div></div></button>
 </div>
 <p class="xv-emb-p">Solo 47.3% era compra real. El 52.7% restante eran traslados entre almacenes, consumo y ajustes que inflaban el gasto.</p>
-<p class="xv-emb-n">Cifras del caso real anonimizado que se detalla abajo. Barras a escala real.</p>
+<p class="xv-emb-n">Barras a escala real. El detalle completo está en la página del caso.</p>
 </div>
 
-            <div class="case-box">
-                <div class="case-split">
-                    <div>
-                        <h2 class="font-serif">Un hospital privado movió <span class="amber">$169.9M</span> en Kardex. Solo <span class="teal">$80.3M</span> eran compra real.</h2>
-                        <div class="progress-container">
-                            <div class="progress-label">
-                                <span>47.3% compra real</span>
-                                <span>52.7% otros movimientos</span>
-                            </div>
-                            <div class="progress-bar-bg" role="img" aria-label="47.3% del movimiento fue compra real">
-                                <div class="progress-bar-fill reveal-bar" style="width: 47.3%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="case-side">
-                        <span class="meta-tag">Caso real, anonimizado &middot; No identifica a la institución</span>
-                        <p>Sin separar la compra real de la rotación interna, el gasto se sobreestima 2.12 veces. El pipeline aisló la compra real del resto y dejó cuatro preguntas, antes sin respuesta, con una vía de solución concreta.</p>
-                    </div>
-                </div>
-
-                <details class="xv-det"><summary>Antes, qué hicimos y después</summary><div class="case-footer-metrics">
-                    <div>
-                        <span class="meta-label">Antes</span>
-                        <p>El Kardex mezclaba compra real con rotación interna; nadie podía separar ambas sin revisar línea por línea.</p>
-                    </div>
-                    <div>
-                        <span class="meta-label">Qué hicimos</span>
-                        <p>Pipeline de 7 etapas con compuertas de salida; cada renglón quedó conciliado contra el total original.</p>
-                    </div>
-                    <div>
-                        <span class="meta-label">Después</span>
-                        <p>Reconciliación cerrada con 0.0% de diferencia no explicada sobre los $169.9M en movimientos.</p>
-                    </div>
-                </div></details>
-            </div>
-            <!-- NUEVO · Hallazgo 02 del mismo caso -->
-            <div class="case-box second">
-                <div class="case-split">
-                    <div>
-                        <span class="finding-tag">Hallazgo 02 &middot; Dispersión de precio</span>
-                        <h2 class="font-serif"><span class="amber">$7.2M</span> parecían sobreprecio. Solo <span class="teal">$2.3M</span> se podían recuperar.</h2>
-                        <div class="split-bar reveal-bar" role="img" aria-label="2.3 millones recuperables y 4.9 millones de cambio de precio en el tiempo">
-                            <span class="rec" style="width: 32%;">Recuperable &middot; 2.3</span>
-                            <span class="mkt" style="width: 68%;">Cambio en el tiempo &middot; 4.9</span>
-                        </div>
-                    </div>
-                    <div class="types">
-                        <div><strong>Mismo artículo, mismo periodo, precios distintos</strong><p>Se corrige: se negocia, se estandariza o se elige mejor proveedor. Fue un tercio del exceso (32.5%).</p></div>
-                        <div class="mkt"><strong>El precio subió con el tiempo</strong><p>Es mercado: inflación, tipo de cambio, desabasto. Mirando hacia atrás no se recupera, y sumarlo infla el ahorro.</p></div>
-                    </div>
-                </div>
-            </div>
             <p class="case-note">Cifras de un caso real anonimizado (siete meses de compras de farmacia de un hospital privado), presentadas como efecto ilustrativo de la metodología. Millones de pesos redondeados; el 32.5% se calcula sobre cifras sin redondear.</p>
             <div class="case-full"><a class="p" href="caso-real/" data-cta="caso-completo">Ver el caso completo &rarr;</a><a class="s" href="caso-real/#pdf" data-cta="caso-pdf">Guardar el caso en PDF (1 página)</a></div>
 
@@ -1288,19 +1327,6 @@ html{hanging-punctuation:first}
     </section>
 
     <!-- CONVERSIÓN / CIERRE · ILIK v3: formulario como canal principal, WhatsApp y datos directos como alternos -->
-<!-- ILIK v17 · Quién está detrás del método -->
-<div class="xv-founder-wrap"><div class="max-w-7xl"><div class="xv-founder">
-<img src="oficina-m.webp" alt="Ricardo Rodríguez Escamilla, fundador de Ilik" width="200" height="200" loading="lazy" decoding="async">
-<div><span class="k">Quién está detrás del método</span>
-<h2>Ricardo Rodríguez Escamilla, fundador y estadístico.</h2>
-<ul>
-<li><b>8 años</b><span>en inteligencia comercial del mercado hospitalario privado, desde la perspectiva del laboratorio.</span></li>
-<li><b>Estadístico</b><span>de formación. Cada cifra se concilia contra su origen antes de llegar a un informe.</span></li>
-<li><b>7 etapas</b><span>de método propio, cada una con una condición de salida verificable.</span></li>
-</ul>
-<p style="margin-top:16px"><a href="https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/" data-cta="fundador-linkedin-franja" target="_blank" rel="noopener">Ver trayectoria en LinkedIn &rarr;</a></p>
-</div></div></div></div>
-
     <section id="contacto" class="conversion-section">
         <div class="max-w-7xl">
             <h2 class="conversion-title font-serif">Empiece con un export de su Kardex.</h2>
