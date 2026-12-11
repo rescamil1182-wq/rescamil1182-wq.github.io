@@ -921,6 +921,70 @@ html{hanging-punctuation:first}
 .hero-vertical{margin-bottom:16px}.hero-cta-note{margin-top:8px}
 .xv-panel{margin-top:14px;padding:12px 16px 10px}.xv-panel-n{display:none}}
 </style>
+<style>
+/* ILIK v19 · Página más compacta y con movimiento: tarjetas completas deslizables, preguntas plegables, ejemplo plegable, pie compacto y cifras animadas. Todo se activa solo con JavaScript (html.v19); sin JavaScript la página queda como en v18. */
+.v19-pg{display:none}
+.v19-more{display:none}
+@media (max-width:899px){
+/* Tarjetas deslizables: una tarjeta completa por vez, nunca media tarjeta a la vista */
+html.v19 .v19-deck{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;scrollbar-width:none;padding-bottom:2px!important;overscroll-behavior-x:contain}
+html.v19 .v19-deck::-webkit-scrollbar{display:none}
+html.v19 .v19-deck.v19-pad{gap:24px!important}
+html.v19 .v19-deck>*{flex:0 0 100%!important;max-width:100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;margin:0!important}
+html.v19 .nx-time.v19-deck{padding-left:0;border-left:0}
+html.v19 .nx-time.v19-deck li::after{display:none}
+html.v19 .v19-hide-hint{display:none!important}
+html.v19 .v19-pg{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
+html.v19 .v19-pg.is-dark{color:var(--teal-soft)}
+html.v19 .v19-pg .c{min-width:52px}
+html.v19 .v19-pg .d{display:flex;gap:5px;flex:1 1 auto;min-width:0}
+html.v19 .v19-pg .d i{display:block;flex:0 1 18px;height:3px;background:rgba(11,20,32,.18);transition:background-color .3s}
+html.v19 .v19-pg.is-dark .d i{background:rgba(247,248,250,.22)}
+html.v19 .v19-pg .d i.on{background:var(--amber)}
+html.v19 .v19-pg button{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border:1px solid currentColor;border-radius:var(--r-sm,6px);font-family:Inter,sans-serif;font-size:17px;line-height:1;letter-spacing:0;opacity:.9}
+html.v19 .v19-pg button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+html.v19 .v19-pg button[disabled]{opacity:.3;cursor:default}
+/* Seis preguntas: renglones compactos; la gráfica aparece solo en la pregunta abierta */
+html.v19 #resolver .slat-btn{cursor:pointer;padding:18px 56px 18px 20px}
+html.v19 #resolver .slat:not(.is-open) .slat-viz{display:none}
+html.v19 #resolver .slat-q,html.v19 #resolver .slat.is-open .slat-q{font-size:20px;line-height:1.2}
+html.v19 #resolver .slat-btn::after{content:"+";position:absolute;right:20px;top:16px;font:400 24px/1 Inter,sans-serif;color:var(--amber)}
+html.v19 #resolver .slat.is-open .slat-btn::after{content:"\2212"}
+html.v19 #resolver .slat.is-open .slat-btn{border-color:rgba(201,138,59,.55);background-color:var(--ink-soft,#16222F)}
+html.v19 #resolver .slats{gap:8px}
+/* Ejemplo de hallazgo: se ve la idea central; la evidencia se abre con un toque */
+html.v19 .sample-card:not(.is-open) .hbars,html.v19 .sample-card:not(.is-open) .capas,html.v19 .sample-card:not(.is-open) .next-step{display:none}
+html.v19 .sample-card h4{margin-bottom:18px}
+html.v19 .v19-more{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:13px 16px;border:1px solid rgba(247,248,250,.22);border-radius:var(--r-sm,6px);font:600 14px/1.3 Inter,sans-serif;color:var(--bone)}
+html.v19 .v19-more::after{content:"+";color:var(--amber);font-size:20px;font-weight:400}
+html.v19 .sample-card.is-open .v19-more{margin-top:20px}
+html.v19 .sample-card.is-open .v19-more::after{content:"\2212"}
+html.v19 .v19-more:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+html.v19 .sample{gap:24px;margin-top:48px}
+/* Fundador: foto junto al nombre */
+html.v19 .nx-f{gap:14px}
+html.v19 .nx-f img{width:72px;height:72px}
+}
+@media (max-width:640px){
+/* Pie compacto */
+html.v19 footer{padding-top:44px}
+html.v19 .footer-top{gap:24px;padding-bottom:28px}
+html.v19 .footer-col[aria-label="Sitio"] ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
+html.v19 .footer-brand img{height:48px}
+}
+/* Movimiento al leer (se respeta "reducir movimiento") */
+html.v19-anim .xv-fill{transform:scaleX(0);transform-origin:left center;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+html.v19-anim .xv-panel.is-in .xv-fill{transform:none}
+html.v19-anim .xv-panel.is-in .xv-row:nth-of-type(2) .xv-fill{transition-delay:.12s}
+html.v19-anim .xv-panel.is-in .xv-row:nth-of-type(3) .xv-fill{transition-delay:.24s}
+html.v19-anim .xv-panel.is-in .xv-row:nth-of-type(4) .xv-fill{transition-delay:.36s}
+html.v19-anim .xv-panel.is-in .xv-row:nth-of-type(5) .xv-fill{transition-delay:.48s}
+.xv-row b{font-variant-numeric:tabular-nums}
+html.v19-anim .v19-rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+html.v19-anim .v19-rv.is-in{opacity:1;transform:none}
+@media print{html.v19-anim .v19-rv{opacity:1!important;transform:none!important}html.v19 .sample-card .hbars,html.v19 .sample-card .capas,html.v19 .sample-card .next-step{display:block!important}}
+</style>
+<script>document.documentElement.classList.add('v19')</script>
 </head>
 <body>
 
@@ -1932,6 +1996,103 @@ function onScroll(){var y=window.scrollY;
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.querySelectorAll('header a[href^="#"]').forEach(function(a){a.addEventListener('focus',function(){header.classList.remove('xv-hide')})});
 }catch(e){}})();
+</script>
+<script>/* ILIK v19 · Tarjetas deslizables con paginador, preguntas y ejemplo plegables en celular, cifras y secciones con movimiento */
+(function(){try{
+var de=document.documentElement;de.classList.add('v19');
+var mq=window.matchMedia('(max-width: 899px)');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){de.classList.add('v19-anim')}
+
+/* 1 · Tarjetas deslizables: una completa por vez, con contador, puntos y flechas */
+function deck(el,label){
+ if(!el||el.getAttribute('data-v19')) return;
+ var items=Array.prototype.filter.call(el.children,function(c){return c.nodeType===1});
+ if(items.length<2) return;
+ el.setAttribute('data-v19','1');el.classList.add('v19-deck');
+ var dark=!!(el.closest&&el.closest('.section-dark,.hero-cover,.nx-f,.conversion-section'));
+ var pg=document.createElement('div');pg.className='v19-pg'+(dark?' is-dark':'');
+ pg.innerHTML='<span class="c" aria-live="polite"></span><span class="d" aria-hidden="true"></span><button type="button" class="p" aria-label="Anterior">&larr;</button><button type="button" class="n" aria-label="Siguiente">&rarr;</button>';
+ var dots=pg.querySelector('.d'),cnt=pg.querySelector('.c'),bp=pg.querySelector('.p'),bn=pg.querySelector('.n');
+ items.forEach(function(){dots.appendChild(document.createElement('i'))});
+ var cs=getComputedStyle(el),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0;
+ if(pl||pr){el.style.scrollPaddingLeft=pl+'px';el.style.scrollPaddingRight=pr+'px';pg.style.paddingLeft=pl+'px';pg.style.paddingRight=pr+'px';el.classList.add('v19-pad')}
+ el.parentNode.insertBefore(pg,el.nextSibling);
+ if(label){el.setAttribute('aria-label',label)}
+ var cur=-1;
+ function idx(){var st=(items[1].offsetLeft-items[0].offsetLeft)||el.clientWidth||1;return Math.max(0,Math.min(items.length-1,Math.round(el.scrollLeft/st)))}
+ function paint(){var i=idx();if(i===cur)return;cur=i;cnt.textContent=(i+1)+' / '+items.length;
+  Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+  bp.disabled=i===0;bn.disabled=i===items.length-1}
+ function go(i){var t=items[Math.max(0,Math.min(items.length-1,i))];el.scrollTo({left:t.offsetLeft-items[0].offsetLeft,behavior:reduce?'auto':'smooth'})}
+ bp.addEventListener('click',function(){go(idx()-1)});bn.addEventListener('click',function(){go(idx()+1)});
+ var tk=false;el.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;paint()})}},{passive:true});
+ window.addEventListener('resize',function(){cur=-1;paint()});
+ paint();
+}
+function decks(){
+ if(!mq.matches) return;
+ deck(document.querySelector('.xv-ent-grid'),'Entradas');
+ deck(document.querySelector('.stages'),'Las 7 etapas del método');
+ deck(document.querySelector('.grid-fases'),'Las 3 fases');
+ deck(document.querySelector('.nx-time'),'De dónde viene Ilik');
+ var og=document.querySelector('.obs-grid');
+ if(og&&getComputedStyle(og).overflowX!=='visible'){deck(og,'Observatorio')}
+ Array.prototype.forEach.call(document.querySelectorAll('.xv-hint'),function(h){h.classList.add('v19-hide-hint')});
+}
+decks();
+if(document.readyState!=='complete'){window.addEventListener('load',decks)}
+var og0=document.querySelector('.obs-grid');
+if(og0&&'MutationObserver' in window){new MutationObserver(function(){if(og0.getAttribute('data-v19')){return}decks()}).observe(og0,{childList:true})}
+mq.addEventListener&&mq.addEventListener('change',function(e){if(e.matches)decks()});
+
+/* 2 · Seis preguntas: al abrir una, se mantiene a la vista */
+Array.prototype.forEach.call(document.querySelectorAll('#resolver .slat-btn'),function(b){
+ b.addEventListener('click',function(){if(!mq.matches)return;requestAnimationFrame(function(){var r=b.getBoundingClientRect();if(r.top<72||r.top>window.innerHeight*0.6){window.scrollBy({top:r.top-88,behavior:reduce?'auto':'smooth'})}})});
+});
+
+/* 3 · Ejemplo de hallazgo: idea central visible, evidencia con un toque */
+var sc=document.querySelector('.sample-card'),h4=sc&&sc.querySelector('h4');
+if(sc&&h4){var mb=document.createElement('button');mb.type='button';mb.className='v19-more';mb.setAttribute('aria-expanded','false');
+ mb.textContent='Ver la evidencia y el siguiente paso';
+ mb.addEventListener('click',function(){var o=sc.classList.toggle('is-open');mb.setAttribute('aria-expanded',o?'true':'false');mb.textContent=o?'Ocultar la evidencia':'Ver la evidencia y el siguiente paso';
+  if(o){sc.appendChild(mb)}else{h4.parentNode.insertBefore(mb,h4.nextSibling)}});
+ h4.parentNode.insertBefore(mb,h4.nextSibling);
+ var fixDisp=function(){mb.style.display=mq.matches?'':'none'};fixDisp();mq.addEventListener&&mq.addEventListener('change',fixDisp)}
+
+if(!de.classList.contains('v19-anim')) return;
+
+/* 4 · Cifras del caso: barras que crecen y montos que cuentan hasta su valor real */
+var panel=document.querySelector('.xv-panel');
+if(panel){
+ var nums=Array.prototype.map.call(panel.querySelectorAll('.xv-row b'),function(b){var m=b.textContent.trim().match(/^\$([\d.]+)M$/);return m?{b:b,v:parseFloat(m[1]),d:(m[1].split('.')[1]||'').length,t:b.textContent}:null}).filter(Boolean);
+ var run=function(){panel.classList.add('is-in');var t0=performance.now(),D=1100;
+  nums.forEach(function(n){n.b.setAttribute('aria-label',n.t)});
+  (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+   nums.forEach(function(n){n.b.textContent=k<1?'$'+(n.v*e).toFixed(n.d)+'M':n.t});
+   if(k<1)requestAnimationFrame(f)})(t0)};
+ new IntersectionObserver(function(en,o){if(en[0].isIntersecting){o.disconnect();setTimeout(run,250)}},{threshold:.3}).observe(panel);
+}
+
+/* 4b · Renglones del Kardex: el número cuenta una sola vez al aparecer */
+var kn=document.querySelector('.kardex-banner .num');
+if(kn&&/^[\d,]+$/.test(kn.textContent.trim())){var kt=kn.textContent.trim(),kv=parseInt(kt.replace(/,/g,''),10);kn.style.fontVariantNumeric='tabular-nums';kn.setAttribute('aria-label',kt);
+ new IntersectionObserver(function(en,o){if(!en[0].isIntersecting)return;o.disconnect();var t0=performance.now(),D=1400;
+  (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);kn.textContent=k<1?Math.round(kv*e).toLocaleString('en-US'):kt;if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(kn)}
+
+/* 5 · Secciones que aparecen al llegar (solo lo que está debajo de la pantalla al cargar) */
+var sel='section h2,.xv-emb,.mnet,.grid-fases,.fase-notas,.sample-intro,.sample-card,.nx-lens,.nx-time,.nx-pr,.nx-f,.faq-list,.contact-grid,.pair,.routes,.slats';
+var vh=window.innerHeight;
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){
+ if(el.closest('#inicio,header,footer,.v19-rv'))return;
+ if(el.getBoundingClientRect().top<vh)return;
+ el.classList.add('v19-rv');io.observe(el)});
+/* Al saltar desde el menú, lo que queda arriba no se queda invisible */
+var rvt=false;function rvAbove(){rvt=false;var p=document.querySelectorAll('.v19-rv:not(.is-in)');if(!p.length){window.removeEventListener('scroll',rvq);return}Array.prototype.forEach.call(p,function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('is-in')})}
+function rvq(){if(!rvt){rvt=true;setTimeout(rvAbove,120)}}
+window.addEventListener('scroll',rvq,{passive:true});window.addEventListener('hashchange',rvAbove);
+}catch(e){document.documentElement.classList.remove('v19-anim','v19')}})();
 </script>
 </body>
 </html>
