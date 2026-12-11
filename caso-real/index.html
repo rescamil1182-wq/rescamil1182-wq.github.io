@@ -28,6 +28,49 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 @media (max-width:760px){h1{font-size:32px}.facts{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:8px}.cards{grid-template-columns:1fr}.w{padding:0 20px}}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media print{@page{size:A4;margin:14mm 13mm}html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:10.6px;background:var(--bone)}.w{padding:0 4px!important;max-width:none}header,.hero{border-radius:0}header{padding:10px 0}header .w,.hero .w{padding:0 16px!important}header a.b,.cta .bs{display:none}.hero{padding:16px 0}h1{font-size:26px;margin:8px 0 10px}.facts{margin-top:12px}.facts div{padding:10px 12px}.facts b{font-size:17px}section{padding:11px 0;break-inside:avoid}.row{grid-template-columns:150px minmax(0,1fr);gap:20px}h2{font-size:15px;margin:2px 0 6px}.card{padding:11px}.card b{font-size:17px}.cards{gap:10px;margin-top:10px}.note{font-size:9px;margin-top:8px}.cta{margin:12px 0 6px;padding:12px 16px}.cta h2{font-size:15px}.print-only{display:block!important;padding:4px 4px 0!important;font-size:10px!important}}
+/* Caso real v2 · Recorrido de las cifras: la escala hace zoom hasta lo recuperable */
+.tour .row{margin-bottom:8px}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.tv-steps{display:grid;gap:0}
+.tv-s{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.35;transition:opacity .4s}
+.tv-s.on{opacity:1}
+.tv-s .k{display:block;margin-bottom:6px}.tv-s b{display:block;font-family:var(--serif);font-size:44px;line-height:1.05;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.tv-s .tv-x{margin-top:10px;font-weight:600}
+.tv-v{position:sticky;top:12vh;height:76vh;display:flex;align-items:center}
+.tv-card{width:100%;background:var(--ink);color:var(--bone);border-radius:var(--r);padding:28px 28px 22px;box-shadow:0 24px 48px rgba(11,20,32,.18)}
+.tv-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tv-k{color:var(--teal-soft)}.tv-z{color:var(--amber);text-align:right}.tv-z small{font-size:inherit}
+.tv-n{font-family:var(--serif);font-size:64px;font-weight:600;line-height:1.05;margin:14px 0 22px;font-variant-numeric:tabular-nums}
+.tv-scale{position:relative;height:56px;border-radius:6px;overflow:hidden;background:rgba(247,248,250,.06)}
+.tv-track{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.tv-track i{position:absolute;top:0;bottom:0;display:block;transition:opacity .6s,background-color .6s}
+.g-rest{left:0;width:100%;background:rgba(247,248,250,.2)}
+.g-buy{left:0;width:47.2631%;background:var(--teal);opacity:0}
+.g-over{left:43.0253%;width:4.2378%;background:#E2BE8A;opacity:0}
+.g-rec{left:43.0253%;width:1.3537%;background:var(--amber);opacity:0}
+.tv-card[data-step="1"] .g-buy,.tv-card[data-step="2"] .g-buy,.tv-card[data-step="3"] .g-buy{opacity:1}
+.tv-card[data-step="1"] .g-rest,.tv-card[data-step="2"] .g-rest,.tv-card[data-step="3"] .g-rest{background:rgba(247,248,250,.1)}
+.tv-card[data-step="2"] .g-over,.tv-card[data-step="3"] .g-over{opacity:1}
+.tv-card[data-step="3"] .g-rec{opacity:1}
+.tv-card[data-step="2"] .tv-track{transform:scaleX(2.1158)}
+.tv-card[data-step="3"] .tv-track{transform:scaleX(23.5972) translateX(-43.0253%)}
+.tv-lg{display:grid;gap:8px;margin-top:18px;min-height:64px;font-size:14px}
+.tv-lg span{display:flex;align-items:center;gap:10px}.tv-lg span i{width:12px;height:12px;border-radius:2px;flex:none}
+.tv-lg em{font-style:normal;margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.tv-dots{display:flex;gap:6px;margin-top:20px}.tv-dots i{width:22px;height:3px;background:rgba(247,248,250,.22);transition:background-color .3s}
+.tv-card[data-step="0"] .tv-dots i:nth-child(-n+1),.tv-card[data-step="1"] .tv-dots i:nth-child(-n+2),.tv-card[data-step="2"] .tv-dots i:nth-child(-n+3),.tv-card[data-step="3"] .tv-dots i{background:var(--amber)}
+@media (max-width:860px){
+.tv-z small{display:none}
+.tv{display:block}
+.tv-v{position:sticky;top:0;height:auto;z-index:2;padding:10px 0 6px;background:var(--bone);margin:0 -20px;padding-left:20px;padding-right:20px}
+.tv-card{padding:16px 16px 14px}
+.tv-n{font-size:40px;margin:8px 0 12px}.tv-scale{height:34px}.tv-lg{font-size:13px;gap:5px;min-height:46px;margin-top:12px}.tv-dots{margin-top:12px}
+.tv-v{order:-1}.tv{display:flex;flex-direction:column}
+.tv-s{min-height:70vh;padding:20px 0}.tv-s b{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){.tv-track,.tv-track i,.tv-s{transition:none}}
+@media print{.tv{display:block}.tv-v{display:none}.tv-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tv-s{min-height:0;opacity:1;padding:9px;background:#fff;border:1px solid rgba(11,20,32,.1);border-radius:8px;justify-content:flex-start}.tv-s b{font-size:16px;margin-bottom:3px}.tv-s .k{font-size:7.5px;margin-bottom:3px}.tv-s p{font-size:9.4px}.tv-s .tv-x{margin-top:4px}.tour .row{margin-bottom:4px}}
+.tv-card[data-step="3"] .g-buy,.tv-card[data-step="3"] .g-rest{opacity:0}.tv-card[data-step="3"] .tv-scale{background:#E2BE8A}.tv-scale{transition:background-color .6s}
 </style></head><body>
 <header><div class="w"><a href="../"><img src="../logo-claro.png" alt="Ilik"></a><a class="b" href="../#contacto">Solicitar diagnóstico</a></div></header>
 <div class="hero"><div class="w">
@@ -39,15 +82,48 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 <main class="w">
 <section><div class="row"><span class="k">01 · Situación</span><div><h2>El Kardex mezclaba compra real con rotación interna.</h2><p>Nadie podía separar ambas sin revisar línea por línea. Sin esa separación, el gasto se sobreestima 2.12 veces y cualquier negociación parte de una cifra equivocada.</p></div></div></section>
 <section><div class="row"><span class="k">02 · Enfoque</span><div><h2>Siete etapas, cada una con una condición de salida.</h2><p>Perfilamiento, limpieza, imputación, clasificación, análisis, reconciliación e informe ejecutivo. Cada renglón quedó conciliado contra el total original antes de pasar a la siguiente etapa.</p></div></div></section>
-<section><div class="row"><span class="k">03 · Hallazgos</span><div><h2>Dos hallazgos del caso, con su evidencia.</h2>
-<div class="cards">
-<div class="card"><span class="k">Hallazgo 01 · Compra real</span><b>$80.3M</b><p>de $169.9M movidos eran compra real. El 52.7% restante eran traslados entre almacenes, consumo y ajustes.</p><div class="bar"><i style="width:47.3%;background:var(--teal)"></i></div></div>
-<div class="card"><span class="k">Hallazgo 02 · Dispersión de precio</span><b>$2.3M</b><p>recuperables de $7.2M que parecían sobreprecio. El resto, $4.9M, fue cambio de precio en el tiempo: inflación, tipo de cambio, desabasto.</p><div class="bar"><i style="width:32.5%;background:var(--amber)"></i></div></div>
-</div></div></div></section>
+<section class="tour" id="hallazgos"><div class="row"><span class="k">03 · Hallazgos</span><div><h2>Dos hallazgos del caso, con su evidencia.</h2></div></div>
+<div class="tv">
+<div class="tv-steps">
+<article class="tv-s on" data-s="0"><span class="k">266,330 renglones · 9 hojas · 7 meses</span><b>$169.9M</b><p>movidos en Kardex. El Kardex mezclaba compra real con rotación interna, y nadie podía separar ambas sin revisar línea por línea.</p></article>
+<article class="tv-s" data-s="1"><span class="k">Hallazgo 01 · Compra real</span><b>$80.3M</b><p>de $169.9M movidos eran compra real. El 52.7% restante eran traslados entre almacenes, consumo y ajustes.</p><p class="tv-x">Sin esa separación, el gasto se sobreestima 2.12 veces.</p></article>
+<article class="tv-s" data-s="2"><span class="k">Hallazgo 02 · Dispersión de precio</span><b>$7.2M</b><p>de la compra real parecían sobreprecio.</p></article>
+<article class="tv-s" data-s="3"><span class="k">Hallazgo 02 · Recuperable</span><b>$2.3M</b><p>recuperables de $7.2M que parecían sobreprecio. El resto, $4.9M, fue cambio de precio en el tiempo: inflación, tipo de cambio, desabasto.</p><p class="tv-x">Lo recuperable fue un tercio del exceso (32.5%).</p></article>
+</div>
+<div class="tv-v" aria-hidden="true"><div class="tv-card" data-step="0">
+<div class="tv-top"><span class="tv-k">Movidos en Kardex</span><span class="tv-z">Escala ×1</span></div>
+<div class="tv-n">$169.9M</div>
+<div class="tv-scale"><div class="tv-track"><i class="g-rest"></i><i class="g-buy"></i><i class="g-over"></i><i class="g-rec"></i></div></div>
+<div class="tv-lg"></div>
+<div class="tv-dots"><i></i><i></i><i></i><i></i></div>
+</div></div>
+</div></section>
 <section><div class="row"><span class="k">04 · Resultado</span><div><h2>Reconciliación cerrada con 0.0% de diferencia no explicada.</h2><p>Cuatro preguntas, antes sin respuesta, quedaron con una vía de solución concreta. Lo recuperable se corrige negociando, estandarizando o eligiendo mejor proveedor; fue un tercio del exceso (32.5%). Lo que es mercado no se suma al ahorro, porque inflaría el resultado.</p>
 <p class="note">Cifras de un caso real anonimizado (siete meses de compras de farmacia de un hospital privado), presentadas como efecto ilustrativo de la metodología. Millones de pesos redondeados; el 32.5% se calcula sobre cifras sin redondear.</p></div></div></section>
 <div class="cta"><h2>¿Cuánto de su gasto es compra real?</h2><div class="bs"><a class="p" href="../#contacto">Solicitar diagnóstico &rarr;</a><a class="s" href="#pdf" onclick="window.print();return false;">Guardar o imprimir en PDF</a></div></div>
 </main>
 <p class="w print-only" style="display:none;font-size:12px;padding-bottom:20px">contacto@ilikanalytics.com · WhatsApp 331 087 4987 · ilikanalytics.com/caso-real</p>
 <script>if(location.hash==="#pdf"){window.addEventListener("load",function(){setTimeout(function(){window.print()},400)})}</script>
+<script>/* Caso real v2 · El panel sigue al paso que se está leyendo */
+(function(){try{
+var card=document.querySelector('.tv-card');if(!card)return;
+var steps=Array.prototype.slice.call(document.querySelectorAll('.tv-s'));
+var N=card.querySelector('.tv-n'),K=card.querySelector('.tv-k'),Z=card.querySelector('.tv-z'),L=card.querySelector('.tv-lg');
+var S=[
+ {v:169.9,k:'Movidos en Kardex',z:'Escala ×1',l:[['rgba(247,248,250,.35)','Movimientos en Kardex','$169.9M']]},
+ {v:80.3,k:'Compra real',z:'Escala ×1',l:[['#3F7D6E','Compra real','47.3%'],['rgba(247,248,250,.22)','Traslados, consumo y ajustes','52.7%']]},
+ {v:7.2,k:'Parecía sobreprecio',z:'Zoom ×2.12<small> · solo compra real</small>',l:[['#3F7D6E','Compra real','$80.3M'],['#E2BE8A','Parecía sobreprecio','$7.2M']]},
+ {v:2.3,k:'Recuperable',z:'Zoom ×23.6<small> · solo lo que parecía sobreprecio</small>',l:[['#C98A3B','Recuperable','$2.3M'],['#E2BE8A','Cambio de precio en el tiempo','$4.9M']]}];
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,cur=-1,shown=169.9,raf=0;
+function count(to){cancelAnimationFrame(raf);if(reduce){shown=to;N.textContent='$'+to.toFixed(1)+'M';return}
+ var from=shown,t0=performance.now(),D=900;(function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;N.textContent='$'+shown.toFixed(1)+'M';if(k<1)raf=requestAnimationFrame(f)})(t0)}
+function set(i){if(i===cur)return;cur=i;var s=S[i];card.setAttribute('data-step',i);K.textContent=s.k;Z.innerHTML=s.z;
+ L.innerHTML=s.l.map(function(x){return '<span><i style="background:'+x[0]+'"></i>'+x[1]+'<em>'+x[2]+'</em></span>'}).join('');
+ steps.forEach(function(e,k){e.classList.toggle('on',k===i)});count(s.v)}
+set(0);
+if(!('IntersectionObserver' in window)){steps.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)set(+e.target.getAttribute('data-s'))})},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(function(e){io.observe(e)});
+}catch(e){Array.prototype.forEach.call(document.querySelectorAll('.tv-s'),function(x){x.classList.add('on')})}})();
+</script>
 </body></html>
