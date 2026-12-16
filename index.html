@@ -63,8 +63,8 @@
 
     <!-- ILIK · Analítica con Cloudflare Web Analytics (gratuita, sin cookies, no requiere banner de consentimiento).
          Panel: dash.cloudflare.com > Observability > Analytics > Web analytics (cuenta contacto@ilikanalytics.com).
-         Nota: Cloudflare no registra eventos personalizados. El código de eventos de abajo (window.plausible) queda inactivo
-         y no hace nada mientras no exista Plausible; se conserva por si en el futuro se activa una herramienta con eventos. -->
+         Cloudflare no registra eventos personalizados: los eventos clave van a Umami Cloud desde medicion.js (ver al final del head).
+         El código de eventos de abajo sigue llamando window.plausible(...); medicion.js lo reenvía a Umami. -->
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "412259b7e98f4c77b2c4d6c564aa714c"}'></script><!-- End Cloudflare Web Analytics -->
 
     <!-- FUENTES OFICIALES DE LA IDENTIDAD DE MARCA ILIK (ILIK v5: servidas desde /fuentes, sin Google Fonts)
@@ -1056,6 +1056,8 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
 .nxl-cap span{display:block;font-size:14px;font-weight:600;margin-top:3px}
 @media (max-width:640px){.nx-lens2 .nxco{display:none}.nxl-cap{display:block}}
 </style>
+    <!-- ILIK · Medición con Umami (eventos clave). Configuración en medicion.js -->
+    <script src="medicion.js" defer></script>
 </head>
 
 <body>
@@ -1089,12 +1091,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
     <section id="inicio" class="hero-cover">
         <figure class="hero-media">
             <picture><source media="(max-width: 899px)" srcset="oficina-m.webp" type="image/webp"><source srcset="oficina.webp" type="image/webp"><img class="hero-slide is-on" src="oficina.jpg" alt="Ricardo Rodríguez Escamilla, fundador de Ilik, en la oficina" width="974" height="896" fetchpriority="high"></picture> <!-- ILIK v2: carga prioritaria -->
-            <!-- ILIK v9: ambientes de marca que se alternan con la foto del fundador. Se cargan después de la página; con movimiento reducido no aparecen -->
-            <img class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="portada-almacen.jpg" data-webp="portada-almacen" alt="" width="1078" height="992" style="object-position: 72% 35%;">
-            <img class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="portada-cristal.jpg" data-webp="portada-cristal" alt="" width="1078" height="992" style="object-position: 0% 45%;">
-            <img class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="portada-director.jpg" data-webp="portada-director" alt="" width="1078" height="992" style="object-position: 50% 55%;">
-            <img class="hero-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="portada-taza.jpg" data-webp="portada-taza" alt="" width="1078" height="992" style="object-position: 50% 45%;">
-            <figcaption class="hero-caption"><strong>Ricardo Rodríguez Escamilla</strong><span>Fundador &middot; Estadístico</span></figcaption>
+            <figcaption class="hero-caption"><strong>Ricardo Rodríguez Escamilla</strong><span>Fundador y estadístico</span></figcaption>
         </figure>
         <div class="max-w-7xl hero-inner">
             <div class="hero-content">
@@ -1103,7 +1100,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                 <p class="hero-desc">Cuando los registros de compra se cuentan por cientos de miles, la visibilidad real del gasto se diluye. Convertimos su Kardex y sus datos de compra en un diagnóstico de gasto que finanzas puede defender.</p>
                 <p class="hero-vertical"><strong>Diagnóstico de gasto para hospitales privados en México.</strong> La misma metodología, con el mismo rigor, es escalable a otras industrias.</p>
                 <div class="cta-group">
-                    <a href="#contacto" class="btn-primary" data-cta="hero">Pedir llamada de 30 minutos &rarr;</a>
+                    <a href="#contacto" class="btn-primary" data-cta="hero">Pedir llamada de 30 minutos</a>
                     <a href="https://wa.me/523310874987?text=Hola%2C%20quiero%20una%20llamada%20de%2030%20minutos%20sobre%20el%20Mapa%20de%20Gasto." class="btn-secondary" data-cta="hero-whatsapp" target="_blank" rel="noopener">O por WhatsApp</a>
                 </div>
                 <p class="hero-cta-note">Le decimos qué pedir de su Kardex y qué recibe en 4 semanas.</p><!-- ILIK radar 2026-10: CTA con oferta y plazo; Metodología sigue en el menú -->
@@ -1117,7 +1114,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                 </div>
                 <!-- ILIK v16 · Panel del caso real -->
 <div class="xv-panel" aria-label="Caso real en cuatro cifras">
-<div class="xv-panel-h"><span>Caso real anonimizado</span><span>Farmacia &middot; 7 meses</span></div>
+<div class="xv-panel-h"><span>Caso real anonimizado</span><span>Farmacia, 7 meses</span></div>
 <div class="xv-row"><span>Movimientos en Kardex</span><div class="xv-track"><div class="xv-fill" style="width:100%;background:#E7E9ED"></div></div><b>$169.9M</b></div>
 <div class="xv-row"><span>Compra real</span><div class="xv-track"><div class="xv-fill" style="width:47.3%;background:#C9DAD5"></div></div><b>$80.3M</b></div>
 <div class="xv-row"><span>Parecía sobreprecio</span><div class="xv-track"><div class="xv-fill" style="width:4.2%;background:#C98A3B;opacity:.6"></div></div><b>$7.2M</b></div>
@@ -1132,13 +1129,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
     <!-- ILIK v4/v5/v6 (v6: se sube justo después de la portada) · OBSERVATORIO: publicaciones destacadas.
          Se llena sola desde observatorio/articulos.js con las 3 piezas publicadas más recientes (datos públicos e investigaciones).
          Mientras no haya ninguna publicada, esta sección no aparece. -->
-    <!-- ILIK v16 · Entradas a la vista -->
-<div class="xv-entradas"><div class="max-w-7xl xv-ent-grid">
-<a class="xv-ent" href="#resolver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M9.2 9.3c0-1 .8-1.7 1.8-1.7s1.8.7 1.8 1.6c0 1.2-1.8 1.3-1.8 2.6M11 14.2v.3"/></svg><span class="xv-ent-k">Qué resolvemos</span><strong>Seis preguntas que su Kardex no contesta solo.</strong><span class="xv-ent-go">Ver las seis &rarr;</span></a>
-<a class="xv-ent" href="#metodologia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h4M14 12h4"/></svg><span class="xv-ent-k">Metodología</span><strong>Siete etapas, cada una con una condición de salida.</strong><span class="xv-ent-go">Ver el método &rarr;</span></a>
-<a class="xv-ent" href="#caso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M7 10h10M10 15h4M11.2 20h1.6"/></svg><span class="xv-ent-k">Caso real</span><strong>Un caso real, de punta a punta.</strong><span class="xv-ent-go">Ver el caso &rarr;</span></a>
-<a class="xv-ent" href="observatorio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="xv-ent-k">Observatorio</span><strong>Datos públicos e investigación propia sobre el gasto hospitalario.</strong><span class="xv-ent-go">Ver publicaciones &rarr;</span></a>
-</div></div>
+
 
     <section id="observatorio" class="obs-section" data-obs-wrap aria-labelledby="obs-titulo">
         <div class="max-w-7xl">
@@ -1164,10 +1155,9 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
             <div class="nx">
                 <div class="nx-top">
                     <div>
-                        <span class="nx-k">Nuestro propósito</span>
-                        <h2 class="nx-h">Que un hospital negocie con <em>evidencia</em>, no con intuición.</h2>
+                                                <h2 class="nx-h">Que un hospital negocie con la evidencia de sus propios datos.</h2>
                         <p class="nx-sub">Ilik nació de una base de consumos que nadie podía leer. Hoy identificamos las fugas y las oportunidades reales en sus datos y le presentamos la estrategia para materializarlas en su operación.</p>
-                        <div class="nx-def"><span class="t">Ilik</span><span class="m">Maya yucateco &middot; verbo</span><span class="v">ver, observar, mirar.</span></div>
+                        <div class="nx-def"><span class="t">Ilik</span><span class="m">En maya yucateco</span><span class="v">ver, observar, mirar.</span></div>
                     </div>
                     <figure class="nx-lens nx-lens2"><svg class="nx-lens-svg" viewBox="0 0 520 340" role="img" aria-label="Ilustración con datos ficticios: una lupa recorre un Kardex y señala una diferencia de precio en el mismo producto, un traslado entre almacenes que no es compra y una misma sustancia registrada con dos claves." data-nxl><defs>
 <g id="nxRows" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.6"><text y="62" class="h" fill="#C9DAD5" fill-opacity=".75"><tspan x="22">FECHA</tspan><tspan x="58">CLAVE</tspan><tspan x="134">DESCRIPCIÓN</tspan><tspan x="290">MOV</tspan><tspan x="352" text-anchor="end">CANT</tspan><tspan x="410" text-anchor="end">COSTO U</tspan><tspan x="498" text-anchor="end">IMPORTE</tspan></text><text y="84"><tspan x="22">03/06</tspan><tspan x="58">060.550.2087</tspan><tspan x="134">JERINGA 10ML S/AGUJA</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">2,000</tspan><tspan x="410" text-anchor="end">1.84</tspan><tspan x="498" text-anchor="end">3,680.00</tspan></text><text y="99"><tspan x="22">03/06</tspan><tspan x="58">060.345.0459</tspan><tspan x="134">GUANTE NITRILO MED</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">5,000</tspan><tspan x="410" text-anchor="end">0.97</tspan><tspan x="498" text-anchor="end">4,850.00</tspan></text><text y="114"><tspan x="22">04/06</tspan><tspan x="58">010.000.1937</tspan><tspan x="134">CEFTRIAXONA 1G SOL INY</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">120</tspan><tspan x="410" text-anchor="end">48.90</tspan><tspan x="498" text-anchor="end">5,868.00</tspan></text><text y="129"><tspan x="22">04/06</tspan><tspan x="58">010.000.0104</tspan><tspan x="134">PARACETAMOL 500MG TAB</tspan><tspan x="290">SAL</tspan><tspan x="352" text-anchor="end">300</tspan><tspan x="410" text-anchor="end">0.42</tspan><tspan x="498" text-anchor="end">126.00</tspan></text><text y="144"><tspan x="22">05/06</tspan><tspan x="58">010.000.1937</tspan><tspan x="134">CEFTRIAXONA 1G SOL INY</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">80</tspan><tspan x="410" text-anchor="end">41.20</tspan><tspan x="498" text-anchor="end">3,296.00</tspan></text><text y="159"><tspan x="22">05/06</tspan><tspan x="58">010.000.5186</tspan><tspan x="134">OMEPRAZOL 40MG SOL INY</tspan><tspan x="290">SAL</tspan><tspan x="352" text-anchor="end">150</tspan><tspan x="410" text-anchor="end">22.75</tspan><tspan x="498" text-anchor="end">3,412.50</tspan></text><text y="174"><tspan x="22">06/06</tspan><tspan x="58">010.000.3608</tspan><tspan x="134">SOL CS 0.9% 1000ML</tspan><tspan x="290">TRA</tspan><tspan x="352" text-anchor="end">800</tspan><tspan x="410" text-anchor="end">14.20</tspan><tspan x="498" text-anchor="end">11,360.00</tspan></text><text y="189"><tspan x="22">06/06</tspan><tspan x="58">060.066.0203</tspan><tspan x="134">GASA SECA 10X10</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">3,000</tspan><tspan x="410" text-anchor="end">0.38</tspan><tspan x="498" text-anchor="end">1,140.00</tspan></text><text y="204"><tspan x="22">07/06</tspan><tspan x="58">010.000.0106</tspan><tspan x="134">PARACETAMOL 1G SOL INY</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">240</tspan><tspan x="410" text-anchor="end">9.60</tspan><tspan x="498" text-anchor="end">2,304.00</tspan></text><text y="219"><tspan x="22">07/06</tspan><tspan x="58">010.000.4255</tspan><tspan x="134">KETOROLACO 30MG SOL INY</tspan><tspan x="290">SAL</tspan><tspan x="352" text-anchor="end">400</tspan><tspan x="410" text-anchor="end">3.15</tspan><tspan x="498" text-anchor="end">1,260.00</tspan></text><text y="234"><tspan x="22">08/06</tspan><tspan x="58">010.000.0116</tspan><tspan x="134">PARACETAMOL 1 G INY 100ML</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">180</tspan><tspan x="410" text-anchor="end">11.30</tspan><tspan x="498" text-anchor="end">2,034.00</tspan></text><text y="249"><tspan x="22">08/06</tspan><tspan x="58">060.550.0624</tspan><tspan x="134">CATETER IV 20G</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">600</tspan><tspan x="410" text-anchor="end">6.40</tspan><tspan x="498" text-anchor="end">3,840.00</tspan></text><text y="264"><tspan x="22">09/06</tspan><tspan x="58">010.000.2132</tspan><tspan x="134">VANCOMICINA 500MG SOL INY</tspan><tspan x="290">SAL</tspan><tspan x="352" text-anchor="end">60</tspan><tspan x="410" text-anchor="end">58.70</tspan><tspan x="498" text-anchor="end">3,522.00</tspan></text><text y="279"><tspan x="22">09/06</tspan><tspan x="58">010.000.3608</tspan><tspan x="134">SOL CS 0.9% 1000ML</tspan><tspan x="290">SAL</tspan><tspan x="352" text-anchor="end">500</tspan><tspan x="410" text-anchor="end">14.20</tspan><tspan x="498" text-anchor="end">7,100.00</tspan></text><text y="294"><tspan x="22">10/06</tspan><tspan x="58">060.345.0459</tspan><tspan x="134">GUANTE NITRILO MED</tspan><tspan x="290">SAL</tspan><tspan x="352" text-anchor="end">2,400</tspan><tspan x="410" text-anchor="end">0.97</tspan><tspan x="498" text-anchor="end">2,328.00</tspan></text><text y="309"><tspan x="22">10/06</tspan><tspan x="58">010.000.1206</tspan><tspan x="134">METAMIZOL 1G SOL INY</tspan><tspan x="290">ENT</tspan><tspan x="352" text-anchor="end">300</tspan><tspan x="410" text-anchor="end">4.85</tspan><tspan x="498" text-anchor="end">1,455.00</tspan></text></g>
@@ -1189,18 +1179,18 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                 <div>
                     <div class="nx-blk-h"><span class="nx-k">De dónde viene Ilik</span></div>
                     <ol class="nx-time">
-                        <li><span class="n">01 &middot; Origen</span><h3>Del lado del laboratorio</h3><p>Durante ocho años trabajé desde la perspectiva del laboratorio en el mercado hospitalario privado.</p></li>
-                        <li><span class="n">02 &middot; El problema</span><h3>La base que nadie podía leer</h3><p>Entre cientos de miles de registros en crudo, identificar una oportunidad o proponer una eficiencia operativa era técnicamente imposible.</p></li>
-                        <li><span class="n">03 &middot; Ilik</span><h3>Del otro lado de la mesa</h3><p>Los mismos hospitales pierden la visibilidad real de lo que compran. De la necesidad de resolver eso nació Ilik.</p></li>
+                        <li><span class="n">Origen</span><h3>Del lado del laboratorio</h3><p>Durante ocho años trabajé desde la perspectiva del laboratorio en el mercado hospitalario privado.</p></li>
+                        <li><span class="n">El problema</span><h3>La base que nadie podía leer</h3><p>Entre cientos de miles de registros en crudo, identificar una oportunidad o proponer una eficiencia operativa era técnicamente imposible.</p></li>
+                        <li><span class="n">Ilik</span><h3>Del otro lado de la mesa</h3><p>Los mismos hospitales pierden la visibilidad real de lo que compran. De la necesidad de resolver eso nació Ilik.</p></li>
                     </ol>
                 </div>
 
                 <div>
                     <div class="nx-blk-h"><span class="nx-k">Lo que no negociamos</span></div>
                     <div class="nx-pr">
-                        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8 11h6M11 8v6"/></svg><h3>Evidencia, no intuición</h3><p>No entregamos reportes genéricos ni dashboards que no cambian ninguna decisión.</p></div>
-                        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-5"/></svg><h3>Cifras que no se inflan</h3><p>Nunca vamos a mentir, inflar un indicador o inventar un resultado.</p></div>
-                        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg><h3>Confidencial, sin excepción</h3><p>Su información es confidencial. Antes de recibir cualquier archivo firmamos un Convenio de Confidencialidad.</p></div>
+                        <div><h3>Evidencia que cambia decisiones</h3><p>No entregamos reportes genéricos ni dashboards que no cambian ninguna decisión.</p></div>
+                        <div><h3>Cifras que no se inflan</h3><p>Nunca vamos a mentir, inflar un indicador o inventar un resultado.</p></div>
+                        <div><h3>Confidencial, sin excepción</h3><p>Su información es confidencial. Antes de recibir cualquier archivo firmamos un Convenio de Confidencialidad.</p></div>
                     </div>
                 </div>
 
@@ -1214,7 +1204,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                             <li><b>Estadístico</b><span>de formación. Cada cifra se concilia contra su origen antes de llegar a un informe.</span></li>
                             <li><b>7 etapas</b><span>de método propio, cada una con una condición de salida verificable.</span></li>
                         </ul>
-                        <a class="lk" data-cta="fundador-linkedin" href="https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/" target="_blank" rel="noopener">Ver trayectoria en LinkedIn &rarr;</a>
+                        <a class="lk" data-cta="fundador-linkedin" href="https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/" target="_blank" rel="noopener">Ver trayectoria en LinkedIn</a>
                         <details class="nx-story"><summary>Leer la historia completa</summary>
                             <h4>Ilik nació de una base de consumos que nadie podía leer.</h4>
                             <p>Durante ocho años trabajé desde la perspectiva del laboratorio en el mercado hospitalario privado. En una ocasión, un hospital compartió su historial de consumos para que le presentara una oferta de valor. Entre líneas, el mensaje casi siempre era el mismo: «mejórame el precio». Para diseñar una propuesta ganar-ganar, el objetivo del laboratorio era claro: asegurar la penetración del catálogo, balancear el mix precio-volumen y, en consecuencia, maximizar el share of wallet frente al hospital.</p>
@@ -1222,7 +1212,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                             <p>Ahí entendí que, a veces, el volumen de información es tan abrumador que los mismos hospitales pierden la visibilidad real de lo que compran. De la necesidad de resolver eso nació Ilik.</p>
                             <p>No entrego reportes genéricos ni dashboards que no cambian ninguna decisión. Identifico las fugas y las oportunidades reales en sus datos y le presento la estrategia para materializarlas en su operación.</p>
                             <p>Hay cosas que no negocio: nunca voy a mentir, inflar un indicador o inventar un resultado, y su información es confidencial sin excepción.</p>
-                            <p>Hoy ese conocimiento trabaja del otro lado de la mesa: lo uso para que un hospital negocie con evidencia, no con intuición.</p>
+                            <p>Hoy ese conocimiento trabaja del otro lado de la mesa: lo uso para que un hospital negocie con la evidencia de sus propios datos.</p>
                             <p class="vn"><strong>Primer vertical.</strong> Hospitales privados en México, por la experiencia reciente de su fundador: más de ocho años al frente de la inteligencia comercial del canal hospitalario privado en la industria farmacéutica.</p>
                             <p>Ricardo Rodríguez Escamilla, fundador</p>
                         </details>
@@ -1254,6 +1244,8 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                 <li class="slat"><button type="button" class="slat-btn" aria-expanded="false"><span class="slat-n">06</span><svg class="slat-viz" viewBox="0 0 400 150" role="img" aria-label="Caso real: 503 productos, el 18% del catálogo, concentran el 80% del gasto"><rect x="10.0" y="104.4" width="117.3" height="13.6" rx="3" fill="rgba(247,248,250,0.16)"/><text x="68.66666666666666" y="97.44" text-anchor="middle" fill="rgba(247,248,250,0.8)" font-size="12" font-weight="600" font-family="Inter, sans-serif">11.3%</text><text x="68.66666666666666" y="140" text-anchor="middle" fill="rgba(247,248,250,0.72)" font-size="11" font-weight="500" font-family="Inter, sans-serif">Top 10</text><rect x="141.3" y="81.3" width="117.3" height="36.7" rx="3" fill="#C9DAD5"/><text x="199.99999999999997" y="74.28" text-anchor="middle" fill="rgba(247,248,250,0.8)" font-size="12" font-weight="600" font-family="Inter, sans-serif">30.6%</text><text x="199.99999999999997" y="140" text-anchor="middle" fill="rgba(247,248,250,0.72)" font-size="11" font-weight="500" font-family="Inter, sans-serif">Top 50</text><rect x="272.7" y="22.0" width="117.3" height="96.0" rx="3" fill="#C98A3B"/><text x="331.3333333333333" y="15.0" text-anchor="middle" fill="#F7F8FA" font-size="12" font-weight="600" font-family="Inter, sans-serif">80%</text><text x="331.3333333333333" y="140" text-anchor="middle" fill="rgba(247,248,250,0.72)" font-size="11" font-weight="500" font-family="Inter, sans-serif">Top 503</text></svg><span class="slat-t">Racionalización de surtido</span><span class="slat-q">¿Cuántas claves son, en realidad, el mismo producto?</span></button></li>
             </ol>
         </div>
+<!-- ILIK señales IA: falta la nota de fuente de las cifras de los seis paneles; se agrega cuando Ricardo confirme su origen -->
+
     </section>
 
     <!-- NUEVO · SECCIÓN 03: CRITERIO CLÍNICO -->
@@ -1338,7 +1330,6 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
 
             <!-- ILIK v16 · Embudo del caso -->
 <div class="xv-emb">
-<span class="xv-emb-h">El caso en cuatro pasos</span>
 <h2 class="xv-emb-t">De $169.9M movidos a $2.3M recuperables.</h2>
 <div class="xv-steps">
 <button class="xv-step" aria-pressed="false" data-p="266,330 renglones revisados en 9 hojas y 7 meses, antes de tocar un número."><i>01</i><b>$169.9M</b><span>movidos en Kardex</span><div class="xv-bar"><div style="width:100%;background:#E7E9ED"></div></div></button>
@@ -1351,12 +1342,12 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
 </div>
 
             <p class="case-note">Cifras de un caso real anonimizado (siete meses de compras de farmacia de un hospital privado), presentadas como efecto ilustrativo de la metodología. Millones de pesos redondeados; el 32.5% se calcula sobre cifras sin redondear.</p>
-            <div class="case-full"><a class="p" href="caso-real/" data-cta="caso-completo">Ver el caso completo &rarr;</a><a class="s" href="caso-real/#pdf" data-cta="caso-pdf">Guardar el caso en PDF (1 página)</a></div>
+            <div class="case-full"><a class="p" href="caso-real/" data-cta="caso-completo">Ver el caso completo</a><a class="s" href="caso-real/#pdf" data-cta="caso-pdf">Guardar el caso en PDF (1 página)</a></div>
 
             <!-- ILIK v2 · CTA intermedio: aparece justo después de la prueba más fuerte del sitio -->
             <div class="inline-cta">
                 <p><strong>¿Cuánto de su gasto es compra real?</strong>Lo medimos con su propio Kardex, en un Mapa de Gasto de 4 semanas.</p>
-                <a href="#contacto" class="btn-primary" data-cta="caso-real">Solicitar diagnóstico &rarr;</a>
+                <a href="#contacto" class="btn-primary" data-cta="caso-real">Solicitar diagnóstico</a>
             </div>
         </section>
 
@@ -1373,7 +1364,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
             <!-- ILIK v9: cada fase responde las mismas preguntas en el mismo orden, para leerse y compararse de un vistazo -->
             <div class="grid-fases">
                 <article class="card-fase">
-                    <span class="fase-title">Fase 01 · Diagnóstico</span>
+                    <span class="fase-title">Fase 1, diagnóstico</span>
                     <h3 class="font-serif">Mapa de Gasto</h3>
                     <span class="fase-duration">4 semanas</span>
                     <dl class="fase-filas">
@@ -1383,7 +1374,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                     </dl>
                 </article>
                 <article class="card-fase">
-                    <span class="fase-title">Fase 02 · Piloto</span>
+                    <span class="fase-title">Fase 2, piloto</span>
                     <h3 class="font-serif">Prueba de Ahorro</h3>
                     <span class="fase-duration">6 a 8 semanas</span>
                     <dl class="fase-filas">
@@ -1393,7 +1384,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                     </dl>
                 </article>
                 <article class="card-fase">
-                    <span class="fase-title">Fase 03 · Seguimiento</span>
+                    <span class="fase-title">Fase 3, seguimiento</span>
                     <h3 class="font-serif">Pulso Trimestral</h3>
                     <span class="fase-duration">Continuo, sin plazo forzoso</span>
                     <dl class="fase-filas">
@@ -1418,7 +1409,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                 </div>
                 <div class="sample-card">
                     <div class="fict-ribbon" aria-hidden="true">Datos ficticios</div>
-                    <span class="eyebrow">Hallazgo 03 &middot; Material de curación</span>
+                    <span class="eyebrow">Hallazgo 3, material de curación</span>
                     <h4>Dos proveedores concentran el <span>61%</span> del gasto en material de curación.</h4>
                     <div class="hbars" role="img" aria-label="Proveedor A 38%, B 23%, C 14%, D 9%, otros 16%">
                         <div class="hbar"><span>Proveedor A</span><div class="b top reveal-bar" style="width: 100%;"></div><span class="p">38%</span></div>
@@ -1528,7 +1519,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                             <input id="f-consent" name="acepta_aviso" type="checkbox" value="si" required>
                             <span>He leído el <a data-cta="form-aviso" href="aviso-de-privacidad.pdf" target="_blank" rel="noopener">Aviso de Privacidad</a> y acepto que Ilik use estos datos para atender mi solicitud.</span>
                         </label>
-                        <button class="form-submit" type="submit" data-cta="contacto-formulario">Enviar solicitud &rarr;</button>
+                        <button class="form-submit" type="submit" data-cta="contacto-formulario">Enviar solicitud</button>
                         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                     </form>
 
@@ -1632,7 +1623,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
 
             <div class="footer-bottom">
                 <p><strong>&copy; <span id="year">2026</span> Ilik. Todos los derechos reservados.</strong></p>
-                <p>Inteligencia de Compra &middot; México</p>
+                <p>Inteligencia de compra en México</p>
             </div>
         </div>
     </footer>
@@ -1858,24 +1849,7 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
                 toggleFab();
             }
 
-            // ILIK v2 · Medición en Plausible. Nombres de evento = metas en Plausible (funcionan en cualquier plan).
-            //   Contacto Formulario (se envía al completar el formulario, no al dar clic)  -> conversión principal
-            //   Contacto WhatsApp / Contacto Correo / Contacto Telefono                    -> conversión
-            //   Clic Solicitar diagnostico                                                -> intención (lleva a #contacto)
-            // La propiedad "ubicacion" (data-cta) dice desde qué botón se hizo clic.
-            document.addEventListener("click", function (ev) {
-                var a = ev.target.closest ? ev.target.closest("a") : null;
-                if (!a || !window.plausible || a.hasAttribute("data-no-track")) { return; } // solicitudes legales no cuentan como lead
-                var href = a.getAttribute("href") || "";
-                var name = null;
-                if (/wa\.me|whatsapp\.com/i.test(href)) { name = "Contacto WhatsApp"; }
-                else if (/^mailto:/i.test(href)) { name = "Contacto Correo"; }
-                else if (/^tel:/i.test(href)) { name = "Contacto Telefono"; }
-                else if (href === "#contacto") { name = "Clic Solicitar diagnostico"; }
-                else if (/convenio-de-confidencialidad\.pdf$/i.test(href)) { name = "Ver Convenio"; }   // señal de prospecto serio
-                else if (/aviso-de-privacidad\.pdf$/i.test(href)) { name = "Ver Aviso de Privacidad"; }
-                if (name) { window.plausible(name, { props: { ubicacion: a.getAttribute("data-cta") || "sin-etiqueta" } }); }
-            });
+            // ILIK · Los clics de contacto, LinkedIn y descargas se miden en medicion.js (todo el sitio, Umami).
 
             var y = document.getElementById("year");
             if (y) { y.textContent = String(new Date().getFullYear()); }
@@ -2164,7 +2138,7 @@ if(panel){
 
 /* 4b · Renglones del Kardex: el número cuenta una sola vez al aparecer */
 var kn=document.querySelector('.kardex-banner .num');
-if(kn&&/^[\d,]+$/.test(kn.textContent.trim())){var kt=kn.textContent.trim(),kv=parseInt(kt.replace(/,/g,''),10);kn.style.fontVariantNumeric='tabular-nums';kn.setAttribute('aria-label',kt);
+if(false&&kn&&/^[\d,]+$/.test(kn.textContent.trim())){var kt=kn.textContent.trim(),kv=parseInt(kt.replace(/,/g,''),10);kn.style.fontVariantNumeric='tabular-nums';kn.setAttribute('aria-label',kt);
  new IntersectionObserver(function(en,o){if(!en[0].isIntersecting)return;o.disconnect();var t0=performance.now(),D=1400;
   (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);kn.textContent=k<1?Math.round(kv*e).toLocaleString('en-US'):kt;if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(kn)}
 
@@ -2240,6 +2214,16 @@ new IntersectionObserver(function(en){inV=en[0].isIntersecting;go()},{threshold:
 document.addEventListener('visibilitychange',go);
 }catch(e){}})();
 </script>
+<style>/* ILIK · Revisión de señales de página hecha con IA (dic 2026). Ajustes sobre lo anterior, sin tocar tipografía ni paleta. */
+html.v19-anim .v19-rv{opacity:1!important;transform:none!important;transition:none!important} /* 19: sin aparición genérica al bajar */
+.hero-media .hero-slide.is-on{animation:none} /* portada sin zoom */
+.hero-caption{border-left:0} /* 13 */
+.fase-filas .fase-decide{border-left:0;border-radius:6px} /* 13 */
+.cx::before{display:none} /* 11: sin halo detrás del panel de criterio */
+.slat-n{display:none} /* 9: las seis preguntas no son una secuencia */
+.slats-src{max-width:1200px;margin:18px auto 0;padding:0 24px;font-size:12px;opacity:.72}
+.nx-pr svg{display:none}
+</style>
 </body>
 
 </html>
