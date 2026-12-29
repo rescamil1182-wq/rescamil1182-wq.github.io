@@ -233,12 +233,12 @@ html.v19-anim .cx.is-play .route:nth-child(2){animation:cxUp .55s ease 1.75s bac
 @media print{.cx *{animation:none!important;opacity:1!important;transform:none!important}}
 /* v7: botones en tinta y hueso, bloques que caben en una pantalla, movimiento restaurado */
 i,em,cite,address,u{font-style:normal;text-decoration:none}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:68px}
 .btn{background:var(--tinta);color:var(--hueso)}.btn:hover{background:#24364A}.osc .btn,.cab .btn,.barra .btn{background:var(--hueso);color:var(--tinta)}.osc .btn:hover,.cab .btn:hover,.barra .btn:hover{background:var(--teal2)}.form-card .btn{background:var(--tinta);color:var(--hueso)}.form-card .btn:hover{background:#24364A}.barra .wa{background:none;color:var(--hueso)}.dz li:nth-child(4){border-color:var(--ambar)}
 .cab{transition:transform .28s var(--ease)}.cab .w{min-height:72px;transition:min-height .2s}.cab.comp .w{min-height:64px}.cab.oc{transform:translateY(-101%)}
 .jun{padding-top:0}
 /* portada: siempre completa en la primera pantalla */
-@media (min-width:901px){.por{display:flex;flex-direction:column;min-height:min(calc(100svh - 72px),820px);padding-top:0}.por .g{flex:1;min-height:0;width:100%;padding-top:24px;padding-bottom:24px}.inst{width:min(47vw,700px,calc((100svh - 150px)*1.06));margin:-90px 0 -90px clamp(40px,7vw,110px)}.fr .w{padding-top:16px;padding-bottom:16px}}
+@media (min-width:901px){.por{display:flex;flex-direction:column;min-height:min(calc(100svh - var(--cab)),820px);padding-top:0}.por .g{flex:1;min-height:0;width:100%;padding-top:24px;padding-bottom:24px}.inst{width:min(47vw,700px,calc((100svh - 150px)*1.06));margin:-90px 0 -90px clamp(40px,7vw,110px)}.fr .w{padding-top:16px;padding-bottom:16px}}
 .gira{transform-origin:1000px 1000px;animation:gi 120s linear infinite}@keyframes gi{to{transform:rotate(360deg)}}.en-pausa .gira{animation-play-state:paused}
 /* caso */
 .cas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:center}.cas .ent{min-height:4.7em}.cas .nota{margin-top:16px}.esc{border-top:0}.esc li{display:block;padding:0;border:0}
@@ -301,13 +301,39 @@ html{scroll-padding-top:64px}
 @media (min-width:901px) and (max-height:760px){#observatorio .obs-card:first-child .obs-card__link{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;height:auto}#observatorio .obs-card:first-child .obs-card__media{height:auto;aspect-ratio:16/10}.mnet svg{width:min(100%,158vh);margin:4px auto 0}}
 @media (max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}}
 .pg>span:first-child,.pg>:first-child{white-space:nowrap}
+
+/* logotipo con mayor presencia */
+:root{--cab:92px}@media (max-height:760px),(max-width:1000px){:root{--cab:80px}}
+.cab .w{min-height:var(--cab)}.cab.comp .w{min-height:68px}
+.cab img{width:104px;height:auto;transform:translateY(5%);transition:width .2s}.cab.comp img{width:80px}
+@media (max-height:760px),(max-width:1000px){.cab img{width:92px}}
+@media (max-width:400px){.cab .w{gap:10px}}
+@media (prefers-reduced-motion:reduce){.cab img{transition:none}}
+/* firma de agua oficial en cada sección, en la esquina superior derecha como en el brochure */
+.s,.obs-section{position:relative}
+.s:not(.jun)::after,.obs-section::after{content:"";position:absolute;pointer-events:none;top:clamp(14px,1.8vw,30px);right:clamp(16px,2.1vw,52px);height:clamp(64px,5.6vw,100px);aspect-ratio:445/784;background:url(marca-agua.png) center/contain no-repeat;opacity:.26}
+.s.osc:not(.jun)::after{aspect-ratio:200/406;background-image:url(marca-agua-clara.png);opacity:.3;margin-top:4px}
+@media (max-width:1200px){.s:not(.jun)::after,.obs-section::after{height:50px;top:12px;right:12px}}
+/* herramienta: una línea por pregunta */
+.hr li{grid-template-columns:14px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0}.hr li i{margin:0}.hr li>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hr li b{font-weight:500}.hr li span{display:inline;margin:0;white-space:nowrap;font-size:var(--t7)}
+.oc-v{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;margin-top:30px}.rec strong{margin-top:4px}.rec .acc{margin:0;display:flex;flex-direction:row;align-items:center;gap:24px}
+.rec{grid-template-columns:minmax(0,1fr)!important}.rec p{font-size:var(--t6)}.hr li b{white-space:nowrap}
+@media (max-width:640px){.rec .acc{flex-direction:column;align-items:stretch;gap:8px}.hr li{padding:12px 0}}
+@media (min-width:901px) and (max-height:760px){.hr li{padding:11px 0}.rec{margin-top:22px}.rec strong{font-size:22px}}
+@media (min-width:901px) and (max-height:760px){.rec{gap:12px}.hr li{padding:9px 0}.rec{margin-top:18px}}
+/* 10 días: la línea avanza de izquierda a derecha y cada etapa entra deslizándose, se repite al volver */
+@media (min-width:901px){.v19-anim .dz li{clip-path:none;transition:none!important;position:relative;border-color:transparent!important;--c:var(--tinta2);--d:0s;--t:.5s}.dz li:nth-child(2){--c:#5F6E7B;--d:.5s;--t:.7s}.dz li:nth-child(3){--c:var(--teal);--d:1.2s;--t:1.1s}.dz li:nth-child(4){--c:var(--ambar);--d:2.3s;--t:.5s}
+.v19-anim .dz li:nth-child(2){--c:#5F6E7B;--d:.5s;--t:.7s}.v19-anim .dz li:nth-child(3){--c:var(--teal);--d:1.2s;--t:1.1s}.v19-anim .dz li:nth-child(4){--c:var(--ambar);--d:2.3s;--t:.5s}
+.v19-anim .dz li::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:var(--c);transform:scaleX(0);transform-origin:left}.v19-anim .dz li>*{opacity:0;transform:translateX(-36px)}
+.v19-anim .dz.in li::before{transform:none;transition:transform var(--t) linear var(--d)}.v19-anim .dz.in li>*{opacity:1;transform:none;transition:opacity .6s ease calc(var(--d) + .12s),transform .8s var(--ease) calc(var(--d) + .12s)}}
 </style>
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
-<header class="cab"><div class="w"><a href="#inicio" aria-label="Ilik, ir al inicio"><img src="logo-claro.png" alt="Ilik" width="56" height="43"></a>
+<header class="cab"><div class="w"><a href="#inicio" aria-label="Ilik, ir al inicio"><img src="logo-claro.png" alt="Ilik" width="104" height="79"></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button>
-<nav id="nav" aria-label="Secciones"><a href="#resolver">Qué resolvemos</a><a href="#caso">Caso real</a><a href="#trabajo">Servicios</a><a href="#metodologia">Método</a><a href="observatorio/" data-cta="nav-observatorio">Observatorio</a></nav>
+<nav id="nav" aria-label="Secciones"><a href="#resolver">Qué resolvemos</a><a href="#caso">Caso real</a><a href="#trabajo">Servicios</a><a href="#metodologia">Método</a><a href="observatorio/" data-cta="nav-observatorio">Observatorio</a><a href="indice-ilik/" data-cta="nav-indice">Índice Ilik</a></nav>
 <a class="btn" href="#contacto" data-cta="header">Conversemos</a></div></header>
 <main id="contenido">
 
@@ -334,9 +360,9 @@ html{scroll-padding-top:64px}
 <section id="capacidades" class="s osc"><div class="w" data-herr>
 <div class="hg"><div class="hg-t"><h2>¿Qué puede contestar con los <span class="clave">archivos que ya tiene</span>?</h2><p class="ent suave">Márquelos y vea qué preguntas se abren. No le pedimos subir nada.</p><svg class="inst2" viewBox="0 0 2000 2000" aria-hidden="true"><defs><radialGradient id="g2" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#5FA694"/><stop offset=".55" stop-color="#3F7D6E"/><stop offset="1" stop-color="#2A5A4F"/></radialGradient></defs><g fill="none" stroke="#C9DAD5" stroke-width="5" opacity=".3"><circle cx="1000" cy="1000" r="480"/><circle cx="1000" cy="1000" r="620"/><circle cx="1000" cy="1000" r="760"/><circle cx="1000" cy="1000" r="900"/></g><circle cx="1000" cy="1000" r="423" fill="none" stroke="#C9DAD5" stroke-width="14" stroke-dasharray="3 19.1482" opacity=".6"/><g class="anillo" data-r="1"><path pathLength="1" d="M597.4 738.7A480 480 0 0 1 1479.3 1025" fill="none" stroke="#4F9583" stroke-width="15" stroke-linecap="round"/><circle cx="1479.3" cy="1025" r="30" fill="#C98A3B"/></g><g class="anillo" data-r="2"><path pathLength="1" d="M501 632A620 620 0 0 1 1545.3 1295" fill="none" stroke="#4F9583" stroke-width="15" stroke-linecap="round"/><circle cx="1545.3" cy="1295" r="30" fill="#C98A3B"/></g><g class="anillo" data-r="3"><path pathLength="1" d="M366 580.9A760 760 0 1 1 1513.8 1560" fill="none" stroke="#4F9583" stroke-width="15" stroke-linecap="round"/><circle cx="1513.8" cy="1560" r="30" fill="#C98A3B"/></g><g class="anillo" data-r="4"><path pathLength="1" d="M224.1 544A900 900 0 1 1 1359.7 1825" fill="none" stroke="#4F9583" stroke-width="15" stroke-linecap="round"/><circle cx="1359.7" cy="1825" r="30" fill="#C98A3B"/></g><g class="nuc"><circle cx="1000" cy="1000" r="340" fill="url(#g2)"/><text x="1000" y="1035" text-anchor="middle" fill="#F7F8FA" font-family="Fraunces,Georgia,serif" font-size="118" font-weight="500">Kardex</text></g></svg></div>
 <div><fieldset class="arch"><legend>Mi hospital tiene</legend><label><input type="checkbox" value="k" checked>Kardex</label><label><input type="checkbox" value="f">Facturas XML</label><label><input type="checkbox" value="l">Lotes y caducidades</label><label><input type="checkbox" value="e">Pedidos y entregas</label><label><input type="checkbox" value="a">Acuerdos con proveedores</label></fieldset>
-<ul class="hr"><li data-r="k|f"><i aria-hidden="true"></i><div><b>¿En qué se va el gasto?</b> <span></span></div></li><li data-r="k|f"><i aria-hidden="true"></i><div><b>¿Pagamos distinto por el mismo producto?</b> <span></span></div></li><li data-r="k"><i aria-hidden="true"></i><div><b>¿Qué es compra y qué es traslado?</b> <span></span></div></li><li data-r="k"><i aria-hidden="true"></i><div><b>¿Qué producto está detenido?</b> <span></span></div></li><li data-r="f"><i aria-hidden="true"></i><div><b>¿Quién nos sube precios y de quién dependemos?</b> <span></span></div></li><li data-r="l"><i aria-hidden="true"></i><div><b>¿Qué puede caducar?</b> <span></span></div></li><li data-r="k+e"><i aria-hidden="true"></i><div><b>¿Cuándo pedir y cuánto?</b> <span></span></div></li><li data-r="k|f+a"><i aria-hidden="true"></i><div><b>¿Se respetan los acuerdos?</b> <span></span></div></li></ul>
-<div class="rec"><div aria-live="polite"><p data-n></p><strong data-t></strong><p data-p></p></div><div class="acc"><a class="btn" href="#contacto" data-lleva data-cta="herramienta">Llevar mi selección</a><a class="lig" data-wa href="https://wa.me/523310874987?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20decisi%C3%B3n%20de%20compra%20de%20mi%20hospital." target="_blank" rel="noopener" data-cta="herramienta-whatsapp">Mandarla por WhatsApp</a></div></div></div></div>
-<p class="nota hg-n">El análisis del Kardex ya se probó con datos reales. Los demás archivos, con datos simulados.</p></div></section>
+<ul class="hr"><li data-r="k|f"><i aria-hidden="true"></i><div><b>¿En qué se va el gasto?</b> <span></span></div></li><li data-r="k|f"><i aria-hidden="true"></i><div><b>¿Pagamos precios distintos?</b> <span></span></div></li><li data-r="k"><i aria-hidden="true"></i><div><b>¿Cuánto es compra real?</b> <span></span></div></li><li data-r="k"><i aria-hidden="true"></i><div><b>¿Qué producto está detenido?</b> <span></span></div></li><li data-r="f"><i aria-hidden="true"></i><div><b>¿Quién nos sube precios?</b> <span></span></div></li><li data-r="l"><i aria-hidden="true"></i><div><b>¿Qué puede caducar?</b> <span></span></div></li><li data-r="k+e"><i aria-hidden="true"></i><div><b>¿Cuándo pedir y cuánto?</b> <span></span></div></li><li data-r="k|f+a"><i aria-hidden="true"></i><div><b>¿Se cumplen los acuerdos?</b> <span></span></div></li></ul>
+<div class="rec"><div aria-live="polite"><p data-n></p><strong data-t></strong></div><div class="acc"><a class="btn" href="#contacto" data-lleva data-cta="herramienta">Llevar mi selección</a><a class="lig" data-wa href="https://wa.me/523310874987?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20decisi%C3%B3n%20de%20compra%20de%20mi%20hospital." target="_blank" rel="noopener" data-cta="herramienta-whatsapp">Mandarla por WhatsApp</a></div></div></div></div>
+<p class="nota hg-n">Kardex probado con datos reales. Los demás archivos, con datos simulados.</p></div></section>
 
 <section id="ejemplo" class="s ga"><div class="w dos"><div><h2>Así recibe cada <mark>hallazgo</mark></h2><p class="ent">Una idea central, su evidencia y un siguiente paso. Separamos lo que muestran sus datos, lo que interpretamos y lo que falta confirmar.</p>
 <div class="acc"><a class="btn" href="muestra-informe-ilik.pdf" target="_blank" rel="noopener" data-cta="muestra-informe">Ver una muestra del informe</a></div><p class="nota" style="margin-top:14px">PDF de 3 páginas con datos ficticios. Puede reenviarlo a su equipo.</p></div>
@@ -780,17 +806,15 @@ function abre(i){bs.forEach(function(b,k){var on=k===i;b.setAttribute('aria-expa
 bs.forEach(function(b,i){b.addEventListener('click',function(){var ab=b.getAttribute('aria-expanded')==='true';if(ab&&!an.matches){abre(-1);return}if(!ab){abre(i);medir('Ver pregunta',{pregunta:b.textContent.trim()});if(!an.matches){var t=b.getBoundingClientRect().top;if(t<72){window.scrollBy(0,t-84)}}}})});
 if(an.addEventListener){an.addEventListener('change',function(){if(an.matches&&!q('.qr.on')){abre(0)}})}
 /* Herramienta: qué puede contestar con los archivos que ya tiene */
-var h=q('[data-herr]'),N={k:'Kardex',f:'Facturas XML',l:'Lotes y caducidades',e:'Pedidos y entregas',a:'Acuerdos con proveedores'},ult='',toco=false;
+var h=q('[data-herr]'),N={k:'Kardex',f:'Facturas XML',l:'Lotes y caducidades',e:'Pedidos y entregas',a:'Acuerdos con proveedores'},ult='',toco=false,C={k:'Kardex',f:'facturas',l:'lotes',e:'entregas',a:'acuerdos'};
 function nom(x){return x==='k'?N.k:N[x].charAt(0).toLowerCase()+N[x].slice(1)}
 function calc(){var s={};qa('input',h).forEach(function(i){s[i.value]=i.checked});
  var n=0,si=[];qa('.hr li',h).forEach(function(li){var falta=li.getAttribute('data-r').split('+').filter(function(g){return !g.split('|').some(function(x){return s[x]})}),on=!falta.length;li.classList.toggle('on',on);if(on){n++;si.push(q('b',li).textContent)}
-  q('span',li).textContent=on?'Con '+li.getAttribute('data-r').split('+').map(function(g){return g.split('|').filter(function(x){return s[x]}).map(nom).join(' o ')}).join(', '):'Falta: '+falta.map(function(g){return g.split('|').map(nom).join(' o ')}).join(', ')});
+  var v=q('span',li);v.className=on?'oc-v':'';v.title=on?'':'Se abre con este archivo';v.textContent=on?'Se contesta con sus archivos':'+ '+falta.map(function(g){return C[g.split('|')[0]]}).join(' y ')});
  var svg=q('.inst2',h);svg.classList.toggle('sin',!s.k);['f','l','e','a'].forEach(function(x,i){q('[data-r="'+(i+1)+'"]',svg).classList.toggle('on',!!s[x])});
- var base=s.k||s.f,mas=[s.k,s.f,s.l,s.e,s.a].filter(Boolean).length,t,p;
- if(!base){t='Empiece por su Kardex o sus facturas XML';p='Con uno de los dos basta para el Diagnóstico exprés. Le decimos qué pedir a su área de sistemas.'}
- else if(mas===1){t='Con eso puede empezar por el Diagnóstico exprés';p='Al menos sus 100 claves de mayor gasto, en 10 días hábiles.'}
- else{t='Le conviene revisar todo su gasto con el Mapa de Gasto'+(s.a?' y su Seguimiento':'');p='Cada archivo suma respuestas. Si prefiere ir paso a paso, el Diagnóstico exprés también le sirve.'}
- q('[data-n]',h).textContent='Puede contestar '+n+' de 8 preguntas';q('[data-t]',h).textContent=t;q('[data-p]',h).textContent=p;
+ var base=s.k||s.f,mas=[s.k,s.f,s.l,s.e,s.a].filter(Boolean).length;
+ q('[data-n]',h).textContent=base?n+' de 8 preguntas con respuesta. Le conviene':'Con uno de los dos basta para empezar';
+ q('[data-t]',h).textContent=!base?'Su Kardex o sus facturas XML':mas===1?'Diagnóstico exprés, en 10 días hábiles':'Mapa de Gasto'+(s.a?' y Seguimiento':', en 4 semanas');
  var ar=Object.keys(N).filter(function(x){return s[x]}).map(function(x){return N[x]}),m=ar.length?'Archivos que tenemos: '+ar.join(', ')+'.'+(si.length?'\nNos interesa contestar: '+si.join(' '):''):'Todavía no sé qué archivos tenemos.';
  q('[data-wa]',h).href='https://wa.me/523310874987?text='+encodeURIComponent('Hola Ricardo, usé la herramienta de su sitio.\n'+m);return m}
 h.addEventListener('change',function(e){calc();if(!toco){toco=true;medir('Usar herramienta de archivos')}});calc();
@@ -807,7 +831,7 @@ function cuenta(b){var t=b.textContent.trim(),m=t.match(/^\$([\d.]+)M$/);if(!m)r
 if(mov){var una=function(el,fn,u){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:u||.3}).observe(el)};
 var fp=q('[data-panel]');una(fp,function(){setTimeout(function(){fp.classList.add('in');qa('[data-n]',fp).forEach(cuenta)},250)},.1);
 una(ec,function(){ec.classList.add('in');qa('[data-n]',ec).forEach(cuenta)});
-una(q('[data-hz]'),function(){q('[data-hz]').classList.add('in')});una(q('.dz'),function(){q('.dz').classList.add('in')});
+una(q('[data-hz]'),function(){q('[data-hz]').classList.add('in')});(function(z){new IntersectionObserver(function(e){var x=e[0];if(x.intersectionRatio>=.55){z.classList.add('in')}else if(!x.isIntersecting){z.classList.remove('in')}},{threshold:[0,.55]}).observe(z)})(q('.dz'));
 }
 /* Hallazgo: en celular la evidencia se abre con un toque */
 var hz=q('[data-hz]'),hb=d.createElement('button');hb.type='button';hb.className='hz-b';hb.setAttribute('aria-expanded','false');hb.textContent='Ver la evidencia y el siguiente paso';q('h3',hz).insertAdjacentElement('afterend',hb);hz.classList.add('pl');hb.addEventListener('click',function(){var a=hz.classList.toggle('ab');hb.setAttribute('aria-expanded',String(a));hb.textContent=a?'Ocultar la evidencia':'Ver la evidencia y el siguiente paso'});

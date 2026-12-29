@@ -19,3 +19,15 @@ h1,h2,h3,h4,.lema{font-family:var(--serif)!important;font-weight:500!important;l
 
 mark{color:inherit;background:none;padding:0;display:inline-block;position:relative;isolation:isolate;white-space:nowrap}mark::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.14em;bottom:.12em;height:.42em;background:#C9DAD5;clip-path:polygon(.1em 0,100% 0,calc(100% - .1em) 100%,0 100%)}
 .clave{color:#C98A3B}
+
+/* logotipo con mayor presencia */
+:root{--cab:92px}@media (max-height:760px),(max-width:1000px){:root{--cab:80px}}
+.cab .cw{min-height:var(--cab)}.cab.comp .cw{min-height:68px}
+.cab img{width:104px;height:auto;transform:translateY(5%);transition:width .2s}.cab.comp img{width:80px}
+@media (max-height:760px),(max-width:1000px){.cab img{width:92px}}
+@media (max-width:400px){.cab .cw{gap:10px}}
+@media (prefers-reduced-motion:reduce){.cab img{transition:none}}
+/* firma de agua oficial (versión clara) sobre la portada oscura de cada página; en celular va en el pie */
+body{position:relative}body::after,.pie::after{content:"";position:absolute;pointer-events:none;top:calc(var(--cab) + 26px);right:clamp(16px,2.1vw,52px);height:clamp(60px,5vw,88px);aspect-ratio:200/406;background:url(marca-agua-clara.png) center/contain no-repeat;opacity:.3}
+.pie{position:relative}.pie::after{display:none}
+@media (max-width:1000px){body::after{display:none}.pie::after{display:block;top:56px;right:20px;height:64px}}
