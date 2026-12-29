@@ -1,39 +1,35 @@
 # Ilik
 
-> Ilik es una consultoría de inteligencia de compra. Convierte el Kardex y los datos de compra de una organización en un diagnóstico de gasto que el área de finanzas puede defender, con cada cifra conciliada contra el archivo original. Su primer vertical son los hospitales privados en México.
+> Ilik es una firma de inteligencia de compras para hospitales privados en México. Hace diagnósticos con los datos de compra del propio hospital, conciliados contra su sistema. Trabaja solo para quien compra, nunca para laboratorios ni distribuidores.
 
-El nombre viene del maya yucateco: ilik, ver u observar.
+Claridad en sus compras. Evidencia en sus decisiones. Ilik significa ver/observar en maya yucateco.
 
-## Qué hace Ilik
+## Qué preguntas ayuda a responder
 
-Diagnóstico analítico, con trazabilidad y reconciliación completa, sobre los datos de compra que la organización ya tiene. Responde preguntas como:
+- ¿Pagamos un buen precio?
+- ¿En qué se va el gasto?
+- ¿Cuándo pedir y cuánto?
+- ¿Cuál cifra es la correcta?
 
-- Qué productos pueden pasar a consignación y dejar de inmovilizar capital.
-- Cuánto capital de trabajo sigue atado en inventario.
-- Dónde se paga distinto por el mismo producto, separando lo recuperable del movimiento normal de precios.
-- Qué compras dependen de un solo proveedor.
-- Cuánto del movimiento del Kardex es traslado entre almacenes y no compra real.
-- Cuántas claves distintas son, en realidad, el mismo producto.
+El Kardex de 12 meses es la base. Las facturas, los lotes y los tiempos de entrega permiten responder más. En medicamentos e implantes, Ilik aporta la evidencia y la decisión es del comité clínico del hospital.
 
-En medicamentos e implantes, Ilik aporta la evidencia y la decisión clínica es del comité del hospital. Ilik no recomienda sustituciones automáticas por precio.
+## Método VER
 
-## Método
+- Vínculo: se escucha qué necesita decidir el hospital y se escribe un objetivo.
+- Exploración: los datos pasan nueve filtros (identificar, medir su calidad, limpiar, declarar lo que falta, clasificar, cruzar con registros, medir en pesos, conciliar con el sistema del hospital y explicar). Ningún dato se inventa.
+- Ruta: el equipo del hospital decide y Ilik mide si funcionó.
 
-Siete etapas, cada una con una condición de salida: perfilamiento, limpieza, imputación, clasificación con taxonomía propia, análisis, reconciliación contra el archivo original e informe ejecutivo (hallazgo, evidencia y siguiente paso). Si los datos no cumplen una condición, se ajusta el alcance y se mantiene la fecha. Ningún dato faltante se inventa.
+## Servicios
 
-## Cómo se contrata
+- Diagnóstico exprés: al menos las 100 claves de mayor gasto, en 10 días hábiles.
+- Mapa de Gasto: toda la información de compra, en 4 semanas.
+- Seguimiento: revisión de los acuerdos cada 30, 60 o 90 días, según elija el hospital.
 
-Tres fases. Cada una termina con una decisión del cliente y ninguna obliga a contratar la siguiente.
+El precio es fijo y se entrega por escrito antes de empezar. Ningún servicio obliga a contratar el siguiente.
 
-- Mapa de Gasto: 4 semanas. Tarifa fija, cotizada antes de empezar.
-- Prueba de Ahorro: 6 a 8 semanas sobre una sola categoría, midiendo con los datos del propio cliente si el ahorro se sostuvo.
-- Pulso Trimestral: análisis de todo el gasto, actualizado y renovado trimestre a trimestre.
+## Garantía
 
-Lo que necesita el cliente: el export de su Kardex u otro reporte de compras (Excel o CSV) y una persona de compras que resuelva dudas. Ilik no necesita acceso al sistema del cliente ni datos de pacientes. Antes de recibir cualquier archivo se firma un convenio de confidencialidad.
-
-## Caso de referencia
-
-Caso real anonimizado de un hospital privado (siete meses de compras de farmacia, 266,330 renglones): de $169.9 millones de pesos en movimientos de Kardex, solo $80.3 millones eran compra real. De $7.2 millones que parecían sobreprecio, $2.3 millones eran recuperables. La reconciliación cerró con 0.0% de diferencia no explicada. Las cifras se presentan como efecto ilustrativo de la metodología y no identifican a la institución.
+Si el Diagnóstico exprés o el Mapa de Gasto no encuentra un hallazgo, el hospital no paga, y si dio un anticipo se le devuelve completo. Ilik no promete ahorros. Antes de recibir cualquier archivo se firma un convenio de confidencialidad. Ilik no pide datos de pacientes ni contacta a los proveedores del hospital.
 
 ## Observatorio del gasto hospitalario
 
@@ -45,7 +41,7 @@ Datos públicos e investigación propia sobre el gasto hospitalario y los medica
 
 ## Fundador
 
-Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con más de ocho años al frente de la inteligencia comercial del canal hospitalario privado en la industria farmacéutica.
+Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con ocho años en la industria farmacéutica. Desde julio de 2026 está fuera de PiSA Farmacéutica y no usa su información. Ilik es una firma nueva e independiente.
 
 ## Contacto
 
@@ -58,7 +54,8 @@ Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con más de ocho 
 
 ## Páginas clave
 
-- Inicio y metodología: https://ilikanalytics.com/
+- Inicio, método y servicios: https://ilikanalytics.com/
 - Observatorio: https://ilikanalytics.com/observatorio/
 - Índice Ilik de Precios de Insumos: https://ilikanalytics.com/indice-ilik/
+- Caso documentado: https://ilikanalytics.com/caso-real/
 - Aviso de privacidad: https://ilikanalytics.com/aviso-de-privacidad.pdf

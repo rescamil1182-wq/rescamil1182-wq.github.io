@@ -48,7 +48,8 @@
     <link rel="preload" href="../../fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../fuentes/fuentes.css">
     <link rel="stylesheet" href="../tarjetas.css">
-    <link rel="stylesheet" href="../paginas.css">
+    <link rel="stylesheet" href="../../comun.css">
+<link rel="stylesheet" href="../paginas.css">
     <style>
         .tabla{overflow-x:auto;margin:28px 0;-webkit-overflow-scrolling:touch}
         .tabla table{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
@@ -65,18 +66,7 @@
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <header class="site-header">
-        <div class="bar">
-            <a class="logo" href="../../" aria-label="Ilik, ir al inicio"><img src="../../logo-claro.png" alt="Ilik" width="79" height="52"></a>
-            <nav aria-label="Secciones">
-                <a href="../../">Inicio</a>
-                <a href="../../#metodologia">Metodología</a>
-                <a class="keep" href="../" aria-current="page">Observatorio</a>
-            </nav>
-            <a class="btn-header" href="../../#contacto" data-cta="articulo-header">Solicitar diagnóstico</a>
-        </div>
-        <div class="read-progress" id="read-progress" aria-hidden="true"></div>
-    </header>
+    <header class="cab"><div class="cw"><a href="../../" aria-label="Ilik, ir al inicio"><img src="../../logo-claro.png" alt="Ilik" width="56" height="43"></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button><nav id="nav" aria-label="Secciones"><a href="../../#resolver">Qué resolvemos</a><a href="../../caso-real/">Caso real</a><a href="../../#trabajo">Servicios</a><a href="../../#metodologia">Método</a><a href="../../observatorio/" aria-current=page>Observatorio</a><a href="../../indice-ilik/">Índice Ilik</a></nav><a class="bt" href="../../#contacto" data-cta="interior-header">Conversemos</a></div><div class="read-progress" id="read-progress" aria-hidden="true"></div></header>
 
     <main id="contenido">
         <article>
@@ -229,9 +219,9 @@
             <div class="max-w-7xl inner">
                 <div>
                     <h2>¿Qué dicen <span>sus propios datos?</span></h2>
-                    <p>Con un export de su Kardex, en cuatro semanas entregamos un diagnóstico de gasto que finanzas puede defender.</p>
+                    <p>Conversemos veinte minutos sobre la decisión de compra que más trabajo le cuesta hoy.</p>
                 </div>
-                <a class="btn-primary" href="../../#contacto" data-cta="articulo-cierre">Solicitar diagnóstico</a>
+                <a class="btn-primary" href="../../#contacto" data-cta="articulo-cierre">Conversemos veinte minutos</a>
             </div>
         </section>
 
@@ -244,23 +234,8 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="max-w-7xl">
-            <div class="row">
-                <img src="../../logo-oficial.png" alt="Ilik" width="67" height="44">
-                <nav aria-label="Pie de página">
-                    <a href="../../">Inicio</a>
-                    <a href="../">Observatorio</a>
-                    <a href="../../#contacto">Contacto</a>
-                    <a href="../../aviso-de-privacidad.pdf" target="_blank" rel="noopener">Aviso de Privacidad</a>
-                </nav>
-            </div>
-            <div class="legal-line">
-                <span><strong>&copy; <span class="js-year">2026</span> Ilik. Todos los derechos reservados.</strong> El contenido del Observatorio es informativo y no constituye una auditoría ni una recomendación de inversión.</span>
-                <span>contacto@ilikanalytics.com</span>
-            </div>
-        </div>
-    </footer>
+    <footer class="pie"><div class="cw"><div class="g"><div><img src="../../logo-claro.png" alt="Ilik" width="84" height="64" loading="lazy" decoding="async"><p class="lema">Lo que no se mide, se paga de más.</p></div><nav aria-label="Sitio"><h2>Sitio</h2><ul><li><a href="../../">Inicio</a></li><li><a href="../../caso-real/">Caso real</a></li><li><a href="../../#trabajo">Servicios</a></li><li><a href="../../#garantia">Garantía</a></li></ul></nav><div><h2>Consulta</h2><ul><li><a href="../../observatorio/">Observatorio</a></li><li><a href="../../indice-ilik/">Índice Ilik</a></li><li><a href="../../muestra-informe-ilik.pdf" target="_blank" rel="noopener" data-cta="pie-muestra">Muestra del informe (PDF)</a></li><li><a href="../../convenio-de-confidencialidad.pdf" target="_blank" rel="noopener" data-cta="pie-convenio">Convenio de Confidencialidad (PDF)</a></li><li><a href="../../aviso-de-privacidad.pdf" target="_blank" rel="noopener" data-cta="pie-aviso">Aviso de Privacidad (PDF)</a></li></ul></div><div><h2>Contacto</h2><ul><li><a href="mailto:contacto@ilikanalytics.com" data-cta="pie-correo">contacto@ilikanalytics.com</a></li><li><a href="https://wa.me/523310874987?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20decisi%C3%B3n%20de%20compra%20de%20mi%20hospital." target="_blank" rel="noopener" data-cta="pie-whatsapp">WhatsApp 331&nbsp;087&nbsp;4987</a></li></ul></div></div><p class="fin">© <span id="anio">2026</span> Ilik. Todos los derechos reservados. El contenido del Observatorio es informativo y no constituye una auditoría ni una recomendación de inversión.</p></div></footer>
+<script src="../../comun.js" defer></script>
 
     <script src="../articulos.js"></script>
     <script src="../render.js" data-obs-base="../../"></script>

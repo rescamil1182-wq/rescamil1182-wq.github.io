@@ -8,7 +8,6 @@
 :root{--ink:#0B1420;--ink-soft:#16222F;--bone:#F7F8FA;--bone-dim:#E7E9ED;--teal:#3F7D6E;--teal-soft:#C9DAD5;--amber:#C98A3B;--amber-text:#8A5A1E;--teal-text:#356A5D;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--r:12px}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--sans);color:var(--ink);background:var(--bone);line-height:1.6;font-size:17px}
 a{color:inherit}.w{max-width:1080px;margin:0 auto;padding:0 32px}
-header{background:var(--ink);padding:16px 0}header .w{display:flex;justify-content:space-between;align-items:center}header img{height:44px}header a.b{background:var(--amber);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:6px}
 .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
 .hero{background:var(--ink);color:var(--bone);padding:64px 0 56px}.hero .k{color:var(--teal-soft)}
 h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.1;margin:14px 0 18px;text-wrap:balance;max-width:860px}h1 em{color:var(--amber);font-style:normal}
@@ -73,20 +72,32 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 @media print{.tv{display:block}.tv-v{display:none}.tv-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tv-s{min-height:0;opacity:1;padding:9px;background:#fff;border:1px solid rgba(11,20,32,.1);border-radius:8px;justify-content:flex-start}.tv-s b{font-size:16px;margin-bottom:3px}.tv-s .k{font-size:7.5px;margin-bottom:3px}.tv-s p{font-size:9.4px}.tv-s .tv-x{margin-top:4px}.tour .row{margin-bottom:4px}}
 .tv-card[data-step="3"] .g-buy,.tv-card[data-step="3"] .g-rest{opacity:0}.tv-card[data-step="3"] .tv-scale{background:#E2BE8A}.tv-scale{transition:background-color .6s}
 </style>
+<link rel="stylesheet" href="../comun.css"><style>/* ILIK v7 · Índice y caso real con el sistema de la página de inicio */
+.w{max-width:1280px;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}:root{--r:4px}
+.k,.cl>span,.c-t span,.fl span,.tabla th,.tv-top{font-family:var(--sans)!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600}
+.hero{padding:clamp(32px,5vh,64px) 0}.hero h1{font-size:clamp(32px,3.7vw,52px);margin:10px 0 14px}.hero p{opacity:1;color:rgba(247,248,250,.82)}.facts{margin-top:clamp(20px,3.4vh,36px)}.facts span{font-size:15px;opacity:1;color:rgba(247,248,250,.78)}
+.hero .acciones a,.cta a,.fm button{border-radius:4px!important;font-weight:600!important;font-size:16px!important;min-height:48px;display:inline-flex!important;align-items:center}
+.hero .p,.cta .p,.fm .p{background:var(--bone)!important;color:var(--ink)!important;transition:background .18s}.hero .p:hover,.cta .p:hover,.fm .p:hover{background:var(--teal-soft)!important}.hero .s,.cta .s,.fm .s{border:1px solid var(--teal-soft)!important;color:var(--bone)!important}.cta .ck a{display:inline!important;min-height:0;font-size:inherit!important}
+main section h2{font-size:clamp(26px,2.8vw,36px)}main section h3{font-size:20px}section{padding:clamp(36px,6vh,64px) 0}.cta p{opacity:1;font-size:16px}.cta h2{font-size:26px}
+.note,.ch figcaption span,.ch .src,.lg,.tk-l,.tabla small,.ck,.c-t small,.descargas a span{font-size:14.5px!important;opacity:1}.ch .src,.tk-l,.tabla small{color:#46515E}.b1 .y,.tk{font-family:var(--sans);font-size:14px}.b1 .v{font-size:14.5px}.c2b em{font-size:14px}.b1 .r{grid-template-columns:44px minmax(0,1fr) 60px}
+.aviso{border-left-color:var(--ink)}.descargas a,.tv-card{border-radius:4px}.descargas a span{font-family:var(--sans)}.tv-card{box-shadow:none}.ok{border-left-color:var(--teal-soft)}
+.tabla-wrap{max-width:100%}
+.tv-s{opacity:1}.tv-s p,.tv-s b{transition:color .4s}.tv-s:not(.on) b,.tv-s:not(.on) p{color:#66717D}
+</style>
     <!-- ILIK · Medición con Umami (eventos clave). Configuración en medicion.js -->
     <script src="../medicion.js" defer></script>
 </head><body>
-<header><div class="w"><a href="../"><img src="../logo-claro.png" alt="Ilik"></a><a class="b" href="../#contacto">Solicitar diagnóstico</a></div></header>
+<header class="cab"><div class="cw"><a href="../" aria-label="Ilik, ir al inicio"><img src="../logo-claro.png" alt="Ilik" width="56" height="43"></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button><nav id="nav" aria-label="Secciones"><a href="../#resolver">Qué resolvemos</a><a href="../caso-real/" aria-current=page>Caso real</a><a href="../#trabajo">Servicios</a><a href="../#metodologia">Método</a><a href="../observatorio/">Observatorio</a><a href="../indice-ilik/">Índice Ilik</a></nav><a class="bt" href="../#contacto" data-cta="interior-header">Conversemos</a></div></header>
 <div class="hero"><div class="w">
 <span class="k">Caso real anonimizado, farmacia de un hospital privado</span>
 <h1>De <em>$169.9M</em> movidos en Kardex a <em>$2.3M</em> recuperables.</h1>
-<p>Siete meses de compras de farmacia de un hospital privado. El caso no identifica a la institución y se presenta como efecto ilustrativo de la metodología.</p>
+<p>Siete meses de compras de farmacia de un hospital privado. Los datos son reales y la institución se mantiene anónima.</p>
 <div class="facts"><div><b>266,330</b><span>renglones revisados</span></div><div><b>9 hojas</b><span>de Kardex, 7 meses</span></div><div><b>47.3%</b><span>del movimiento era compra real</span></div><div><b>0.0%</b><span>de diferencia no explicada</span></div></div>
 </div></div>
 <main class="w">
-<section><div class="row"><span class="k">Situación</span><div><h2>El Kardex mezclaba compra real con rotación interna.</h2><p>Nadie podía separar ambas sin revisar línea por línea. Sin esa separación, el gasto se sobreestima 2.12 veces y cualquier negociación parte de una cifra equivocada.</p></div></div></section>
-<section><div class="row"><span class="k">Enfoque</span><div><h2>Siete etapas, cada una con una condición de salida.</h2><p>Perfilamiento, limpieza, imputación, clasificación, análisis, reconciliación e informe ejecutivo. Cada renglón quedó conciliado contra el total original antes de pasar a la siguiente etapa.</p></div></div></section>
-<section class="tour" id="hallazgos"><div class="row"><span class="k">Hallazgos</span><div><h2>Dos hallazgos del caso, con su evidencia.</h2></div></div>
+<section><div class="row"><span class="k">Situación</span><div><h2>El Kardex mezclaba <mark>compra real</mark> con rotación interna.</h2><p>Nadie podía separar ambas sin revisar línea por línea. Sin esa separación, el gasto se sobreestima 2.12 veces y cualquier negociación parte de una cifra equivocada.</p></div></div></section>
+<section><div class="row"><span class="k">Enfoque</span><div><h2><mark>Nueve filtros</mark>, cada uno con una condición de salida.</h2><p>Identificar el archivo, medir su calidad, limpiar, declarar lo que falta, clasificar, cruzar con registros, medir en pesos, conciliar y explicar. El total quedó conciliado contra el Kardex original.</p></div></div></section>
+<section class="tour" id="hallazgos"><div class="row"><span class="k">Hallazgos</span><div><h2>Dos hallazgos del caso, con <mark>su evidencia</mark>.</h2></div></div>
 <div class="tv">
 <div class="tv-steps">
 <article class="tv-s on" data-s="0"><span class="k">266,330 renglones en 9 hojas, 7 meses</span><b>$169.9M</b><p>movidos en Kardex. El Kardex mezclaba compra real con rotación interna, y nadie podía separar ambas sin revisar línea por línea.</p></article>
@@ -102,9 +113,9 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 <div class="tv-dots"><i></i><i></i><i></i><i></i></div>
 </div></div>
 </div></section>
-<section><div class="row"><span class="k">Resultado</span><div><h2>Reconciliación cerrada con 0.0% de diferencia no explicada.</h2><p>Cuatro preguntas, antes sin respuesta, quedaron con una vía de solución concreta. Lo recuperable se corrige negociando, estandarizando o eligiendo mejor proveedor; fue un tercio del exceso (32.5%). Lo que es mercado no se suma al ahorro, porque inflaría el resultado.</p>
-<p class="note">Cifras de un caso real anonimizado (siete meses de compras de farmacia de un hospital privado), presentadas como efecto ilustrativo de la metodología. Millones de pesos redondeados; el 32.5% se calcula sobre cifras sin redondear.</p></div></div></section>
-<div class="cta"><h2>¿Cuánto de su gasto es compra real?</h2><div class="bs"><a class="p" href="../#contacto">Solicitar diagnóstico</a><a class="s" href="#pdf" onclick="window.print();return false;">Guardar o imprimir en PDF</a></div></div>
+<section><div class="row"><span class="k">Resultado</span><div><h2>Reconciliación cerrada con <mark>0.0% de diferencia</mark> no explicada.</h2><p>Cuatro preguntas, antes sin respuesta, quedaron con una vía de solución concreta. Lo recuperable se corrige negociando, estandarizando o eligiendo mejor proveedor. Fue un tercio del exceso (32.5%). Lo que es mercado no se suma al ahorro, porque inflaría el resultado.</p>
+<p class="note">Datos reales de un hospital, anonimizados. Es el resultado de un hospital y no una promesa de ahorro. Millones de pesos redondeados. El 32.5% se calcula sobre cifras sin redondear.</p></div></div></section>
+<div class="cta"><h2>¿Cuánto de su gasto es <span class="clave">compra real</span>?</h2><div class="bs"><a class="p" href="../#contacto">Conversemos veinte minutos</a><a class="s" href="#pdf" onclick="window.print();return false;">Guardar o imprimir en PDF</a></div></div>
 </main>
 <p class="w print-only" style="display:none;font-size:12px;padding-bottom:20px">contacto@ilikanalytics.com · WhatsApp 331 087 4987 · ilikanalytics.com/caso-real</p>
 <script>if(location.hash==="#pdf"){window.addEventListener("load",function(){setTimeout(function(){window.print()},400)})}</script>
@@ -130,4 +141,6 @@ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isInter
 steps.forEach(function(e){io.observe(e)});
 }catch(e){Array.prototype.forEach.call(document.querySelectorAll('.tv-s'),function(x){x.classList.add('on')})}})();
 </script>
+<footer class="pie"><div class="cw"><div class="g"><div><img src="../logo-claro.png" alt="Ilik" width="84" height="64" loading="lazy" decoding="async"><p class="lema">Lo que no se mide, se paga de más.</p></div><nav aria-label="Sitio"><h2>Sitio</h2><ul><li><a href="../">Inicio</a></li><li><a href="../caso-real/">Caso real</a></li><li><a href="../#trabajo">Servicios</a></li><li><a href="../#garantia">Garantía</a></li></ul></nav><div><h2>Consulta</h2><ul><li><a href="../observatorio/">Observatorio</a></li><li><a href="../indice-ilik/">Índice Ilik</a></li><li><a href="../muestra-informe-ilik.pdf" target="_blank" rel="noopener" data-cta="pie-muestra">Muestra del informe (PDF)</a></li><li><a href="../convenio-de-confidencialidad.pdf" target="_blank" rel="noopener" data-cta="pie-convenio">Convenio de Confidencialidad (PDF)</a></li><li><a href="../aviso-de-privacidad.pdf" target="_blank" rel="noopener" data-cta="pie-aviso">Aviso de Privacidad (PDF)</a></li></ul></div><div><h2>Contacto</h2><ul><li><a href="mailto:contacto@ilikanalytics.com" data-cta="pie-correo">contacto@ilikanalytics.com</a></li><li><a href="https://wa.me/523310874987?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20decisi%C3%B3n%20de%20compra%20de%20mi%20hospital." target="_blank" rel="noopener" data-cta="pie-whatsapp">WhatsApp 331&nbsp;087&nbsp;4987</a></li></ul></div></div><p class="fin">© <span id="anio">2026</span> Ilik. Todos los derechos reservados. El caso se publica de forma anónima.</p></div></footer>
+<script src="../comun.js" defer></script>
 </body></html>

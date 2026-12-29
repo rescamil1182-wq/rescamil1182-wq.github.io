@@ -11,7 +11,7 @@
 :root{--ink:#0B1420;--ink-soft:#16222F;--bone:#F7F8FA;--bone-dim:#E7E9ED;--teal:#3F7D6E;--teal-soft:#C9DAD5;--amber:#C98A3B;--amber-text:#8A5A1E;--teal-text:#356A5D;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--r:12px}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--sans);color:var(--ink);background:var(--bone);line-height:1.6;font-size:17px}
 a{color:inherit}.w{max-width:1080px;margin:0 auto;padding:0 32px}
-header{background:var(--ink);padding:16px 0}header .w{display:flex;justify-content:space-between;align-items:center}header img{height:44px}header a.b{background:var(--amber);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:6px}
+
 .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
 .hero{background:var(--ink);color:var(--bone);padding:64px 0 56px}.hero .k{color:var(--teal-soft)}
 h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.1;margin:14px 0 18px;text-wrap:balance;max-width:880px}h1 em{color:var(--amber);font-style:normal}
@@ -40,7 +40,6 @@ details p{margin-top:10px;font-size:16px}
 .descargas{display:grid;gap:10px;margin-top:16px;max-width:68ch}.descargas a{display:flex;justify-content:space-between;gap:16px;background:#fff;border:1px solid rgba(11,20,32,.1);border-radius:8px;padding:14px 18px;text-decoration:none;font-weight:600}.descargas a span{font-family:var(--mono);font-size:12px;color:var(--teal-text)}
 .cta{background:var(--ink);color:var(--bone);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:56px 0}
 .cta h2{color:var(--bone);margin:4px 0 8px;font-size:24px}.cta p{opacity:.86;font-size:15px}.cta .k{color:var(--teal-soft)}.cta a{display:inline-block;margin-top:14px;padding:13px 18px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none}.cta .p{background:var(--amber);color:var(--ink)}.cta .s{border:1px solid rgba(247,248,250,.3);color:var(--bone)}
-footer{padding:36px 0 48px;font-size:14px;color:#4a5563}footer .lema{font-family:var(--serif);font-size:22px;color:var(--ink)}footer .lema em{color:var(--amber);font-style:normal}
 .fm{margin-top:16px;display:grid;gap:12px}.fm .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{display:grid;gap:5px}.fl span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-soft)}
 .fl input{font:inherit;font-size:16px;padding:11px 12px;border-radius:6px;border:1px solid rgba(247,248,250,.28);background:var(--ink-soft);color:var(--bone)}.fl input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
 .fl.err input{border-color:#E08A7A}.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;opacity:.86;line-height:1.45}.ck input{margin-top:3px;width:16px;height:16px;accent-color:var(--amber)}.ck.err{color:#F2B8AC;opacity:1}.cta .ck a{display:inline;margin:0;padding:0;font-weight:600;color:var(--bone);text-decoration:underline}
@@ -117,12 +116,23 @@ html.js #techos .ix-b>.tabla-wrap{display:none}
 #techos details.todos{width:100%}
 @media (max-width:980px){.cta{grid-template-columns:minmax(0,1fr)}.cta>div,.fm,.fl,.fm .dos>*{min-width:0}.fl input{min-width:0;width:100%}}
 @media (max-width:760px){.cta{grid-template-columns:minmax(0,1fr);padding:24px 18px}.cta>div,.fm,.fl{min-width:0}.fl input{min-width:0;width:100%}}
-footer .lema em{color:var(--amber-text)}
+</style>
+<link rel="stylesheet" href="../comun.css"><style>/* ILIK v7 · Índice y caso real con el sistema de la página de inicio */
+.w{max-width:1280px;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}:root{--r:4px}
+.k,.cl>span,.c-t span,.fl span,.tabla th,.tv-top{font-family:var(--sans)!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600}
+.hero{padding:clamp(32px,5vh,64px) 0}.hero h1{font-size:clamp(32px,3.7vw,52px);margin:10px 0 14px}.hero p{opacity:1;color:rgba(247,248,250,.82)}.facts{margin-top:clamp(20px,3.4vh,36px)}.facts span{font-size:15px;opacity:1;color:rgba(247,248,250,.78)}
+.hero .acciones a,.cta a,.fm button{border-radius:4px!important;font-weight:600!important;font-size:16px!important;min-height:48px;display:inline-flex!important;align-items:center}
+.hero .p,.cta .p,.fm .p{background:var(--bone)!important;color:var(--ink)!important;transition:background .18s}.hero .p:hover,.cta .p:hover,.fm .p:hover{background:var(--teal-soft)!important}.hero .s,.cta .s,.fm .s{border:1px solid var(--teal-soft)!important;color:var(--bone)!important}.cta .ck a{display:inline!important;min-height:0;font-size:inherit!important}
+main section h2{font-size:clamp(26px,2.8vw,36px)}main section h3{font-size:20px}section{padding:clamp(36px,6vh,64px) 0}.cta p{opacity:1;font-size:16px}.cta h2{font-size:26px}
+.note,.ch figcaption span,.ch .src,.lg,.tk-l,.tabla small,.ck,.c-t small,.descargas a span{font-size:14.5px!important;opacity:1}.ch .src,.tk-l,.tabla small{color:#46515E}.b1 .y,.tk{font-family:var(--sans);font-size:14px}.b1 .v{font-size:14.5px}.c2b em{font-size:14px}.b1 .r{grid-template-columns:44px minmax(0,1fr) 60px}
+.aviso{border-left-color:var(--ink)}.descargas a,.tv-card{border-radius:4px}.descargas a span{font-family:var(--sans)}.tv-card{box-shadow:none}.ok{border-left-color:var(--teal-soft)}
+.tabla-wrap{max-width:100%}
+.tv-s{opacity:1}.tv-s p,.tv-s b{transition:color .4s}.tv-s:not(.on) b,.tv-s:not(.on) p{color:#66717D}
 </style>
     <!-- ILIK · Medición con Umami (eventos clave). Configuración en medicion.js -->
     <script src="../medicion.js" defer></script>
 </head><body>
-<header><div class="w"><a href="../"><img src="../logo-claro.png" alt="Ilik"></a><a class="b" href="#revision">Revisar mi carta de aumento</a></div></header>
+<header class="cab"><div class="cw"><a href="../" aria-label="Ilik, ir al inicio"><img src="../logo-claro.png" alt="Ilik" width="56" height="43"></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button><nav id="nav" aria-label="Secciones"><a href="../#resolver">Qué resolvemos</a><a href="../caso-real/">Caso real</a><a href="../#trabajo">Servicios</a><a href="../#metodologia">Método</a><a href="../observatorio/">Observatorio</a><a href="../indice-ilik/" aria-current=page>Índice Ilik</a></nav><a class="bt" href="#revision" data-cta="indice-header">Revisar mi carta de aumento</a></div></header>
 
 <div class="hero"><div class="w">
 <span class="k">Índice Ilik de Precios de Insumos, edición 1, con datos de INEGI a noviembre de 2026</span>
@@ -140,7 +150,7 @@ footer .lema em{color:var(--amber-text)}
 <main class="w">
 
 <section id="lectura"><div class="row"><span class="k">Lectura del mes</span><div>
-<h2>Medicamentos subieron 4.08%, cerca de su historia.</h2>
+<h2>Medicamentos subieron 4.08%, <mark>cerca de su historia</mark>.</h2>
 <div class="ix2"><div class="ix-a">
 <p>El índice de medicamentos subió 0.24% en noviembre contra octubre y 4.08% en doce meses. Es poco más que la inflación general, de 3.88%, y que el promedio de 2015 a 2025, de 3.56% al año.</p>
 <p>El año pasado el alza fue de apenas 1.76%. Si se suman los dos últimos años, el precio subió 5.92%, alrededor de 2.92% por año. Parte del alza de este año recupera lo que no subió en 2025.</p>
@@ -153,7 +163,7 @@ footer .lema em{color:var(--amber-text)}
 </div></div></section>
 
 <section id="techos"><div class="row"><span class="k">Techos de referencia</span><div>
-<h2>Hasta dónde llega el mercado según el último aumento de su proveedor.</h2>
+<h2><mark>Hasta dónde llega</mark> el mercado según el último aumento de su proveedor.</h2>
 <div class="ix2"><div class="ix-a">
 <p>Busque el renglón del mes en que su proveedor subió precios por última vez y compare el aumento que le piden contra el techo. Un aumento arriba del techo puede tener motivos válidos, como un cambio de presentación. Pídale al proveedor que se los explique por escrito.</p>
 <div class="calc" id="calc">
@@ -174,7 +184,7 @@ footer .lema em{color:var(--amber-text)}
 </div></div></section>
 
 <section id="metodo"><div class="row"><span class="k">Método</span><div>
-<h2>Cómo se construye y qué tan confiable es.</h2>
+<h2>Cómo se construye y <mark>qué tan confiable</mark> es.</h2>
 <p>El método está abierto para que cualquiera pueda revisarlo o repetir el cálculo con los datos de esta página.</p>
 <details><summary>Qué mide</summary><p>Cada mes, INEGI recaba el precio al que los fabricantes en México venden sus productos y publica el Índice Nacional de Precios Productor. Para medicamentos usamos la clase de preparaciones farmacéuticas (325412). Es el precio de fábrica. Al hospital el producto le llega además con distribución, márgenes y condiciones de pago.</p></details>
 <details><summary>La cuenta</summary><p>Para saber cuánto subió algo entre dos meses, se divide el índice más reciente entre el del mes de partida y se le resta uno. INEGI publicó 126.851 puntos para medicamentos en noviembre de 2026 y 121.875 en noviembre de 2025. Al dividir sale 1.0408, una subida de 4.08%.</p></details>
@@ -187,7 +197,7 @@ footer .lema em{color:var(--amber-text)}
 </div></div></section>
 
 <section id="datos"><div class="row"><span class="k">Datos</span><div>
-<h2>Descargue los datos de esta edición.</h2>
+<h2>Descargue <mark>los datos</mark> de esta edición.</h2>
 <p>Archivos CSV con las series de INEGI que usamos, los índices de Ilik y la tabla de techos. Son de uso libre bajo la licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Atribución 4.0</a>. Puede usarlos, compartirlos y adaptarlos citando así: Índice Ilik de Precios de Insumos, Ilik (ilikanalytics.com), con datos de INEGI.</p>
 <div class="descargas">
 <a href="datos/indice-ilik-series-2026-11.csv" download>Series mensuales, enero 2010 a noviembre 2026<span>CSV</span></a>
@@ -199,7 +209,7 @@ footer .lema em{color:var(--amber-text)}
 </div></div></section>
 
 <div class="cta" id="suscripcion">
-<div><span class="k">Cada mes</span><h2>Reciba el índice en su correo.</h2><p>La lectura nueva y la tabla de techos actualizada, el día que salen. Sin otros envíos. Puede darse de baja con un clic en cualquier correo.</p>
+<div><span class="k">Cada mes</span><h2>Reciba el índice <span class="clave">en su correo</span>.</h2><p>La lectura nueva y la tabla de techos actualizada, el día que salen. Sin otros envíos. Puede darse de baja con un clic en cualquier correo.</p>
 <form class="fm" id="fm-sus" method="POST" action="https://zgnp-zngp.maillist-manage.com/weboptin.zc" novalidate>
 <label class="fl"><span>Correo de trabajo</span><input type="email" name="CONTACT_EMAIL" autocomplete="email" required></label>
 <label class="fl"><span>Nombre</span><input type="text" name="FIRSTNAME" autocomplete="given-name"></label>
@@ -207,7 +217,7 @@ footer .lema em{color:var(--amber-text)}
 <input type="hidden" name="submitType" value="optinCustomView"><input type="hidden" name="emailReportId" value=""><input type="hidden" name="formType" value="QuickForm"><input type="hidden" name="zx" value="13827ab8e"><input type="hidden" name="zcvers" value="3.0"><input type="hidden" name="oldListIds" value=""><input type="hidden" name="mode" value="OptinCreateView"><input type="hidden" name="zcld" value="11552880a22b44083"><input type="hidden" name="zctd" value=""><input type="hidden" name="zc_trackCode" value="ZCFORMVIEW"><input type="hidden" name="zc_formIx" value="3z89bdf6b6c1c0a11693ddeac0ec6110b4b838cc85a1385070107aa7d992d5e8d4"><input type="hidden" name="scriptless" value="yes"><input type="hidden" name="zc_spmSubmit" value="ZCSPMSUBMIT">
 <button class="p" type="submit">Suscribirme</button><p class="st" role="status"></p>
 </form></div>
-<div id="revision"><span class="k">Sin costo · Hasta 10 hospitales al mes</span><h2>Revisamos su carta de aumento.</h2><p>Le indicamos qué renglones de medicamentos quedan arriba del techo y en cuáles conviene pedir una justificación. Hasta 10 productos por hospital. Antes de recibir su información firmamos un convenio de confidencialidad y dejamos por escrito cuánto tiempo la guardamos y cómo la borramos.</p>
+<div id="revision"><span class="k">Sin costo · Hasta 10 hospitales al mes</span><h2>Revisamos su <span class="clave">carta de aumento</span>.</h2><p>Le indicamos qué renglones de medicamentos quedan arriba del techo y en cuáles conviene pedir una justificación. Hasta 10 productos por hospital. Antes de recibir su información firmamos un convenio de confidencialidad y dejamos por escrito cuánto tiempo la guardamos y cómo la borramos.</p>
 <form class="fm" id="fm-rev" novalidate>
 <div class="dos"><label class="fl"><span>Nombre</span><input type="text" name="nombre" autocomplete="name" required></label><label class="fl"><span>Cargo</span><input type="text" name="cargo" autocomplete="organization-title" required></label></div>
 <label class="fl"><span>Hospital</span><input type="text" name="hospital" autocomplete="organization" required></label>
@@ -221,10 +231,8 @@ footer .lema em{color:var(--amber-text)}
 </div>
 
 </main>
-<footer><div class="w">
-<p class="lema">Lo que no se mide, <em>se paga de más.</em></p>
-<p style="margin-top:10px">contacto@ilikanalytics.com · <a href="../">ilikanalytics.com</a> · <a href="../observatorio/">Observatorio</a> · <a href="../aviso-de-privacidad.pdf">Aviso de privacidad</a></p>
-</div></footer>
+<footer class="pie"><div class="cw"><div class="g"><div><img src="../logo-claro.png" alt="Ilik" width="84" height="64" loading="lazy" decoding="async"><p class="lema">Lo que no se mide, se paga de más.</p></div><nav aria-label="Sitio"><h2>Sitio</h2><ul><li><a href="../">Inicio</a></li><li><a href="../caso-real/">Caso real</a></li><li><a href="../#trabajo">Servicios</a></li><li><a href="../#garantia">Garantía</a></li></ul></nav><div><h2>Consulta</h2><ul><li><a href="../observatorio/">Observatorio</a></li><li><a href="../indice-ilik/">Índice Ilik</a></li><li><a href="../muestra-informe-ilik.pdf" target="_blank" rel="noopener" data-cta="pie-muestra">Muestra del informe (PDF)</a></li><li><a href="../convenio-de-confidencialidad.pdf" target="_blank" rel="noopener" data-cta="pie-convenio">Convenio de Confidencialidad (PDF)</a></li><li><a href="../aviso-de-privacidad.pdf" target="_blank" rel="noopener" data-cta="pie-aviso">Aviso de Privacidad (PDF)</a></li></ul></div><div><h2>Contacto</h2><ul><li><a href="mailto:contacto@ilikanalytics.com" data-cta="pie-correo">contacto@ilikanalytics.com</a></li><li><a href="https://wa.me/523310874987?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20decisi%C3%B3n%20de%20compra%20de%20mi%20hospital." target="_blank" rel="noopener" data-cta="pie-whatsapp">WhatsApp 331&nbsp;087&nbsp;4987</a></li></ul></div></div><p class="fin">© <span id="anio">2026</span> Ilik. Todos los derechos reservados. Índice publicado con licencia CC BY 4.0.</p></div></footer>
+<script src="../comun.js" defer></script>
 <script>
 (function(){
 function chk(f){var bad=null;f.querySelectorAll('input[required]').forEach(function(i){var ok=i.type==='checkbox'?i.checked:i.checkValidity();var l=i.closest('.fl,.ck');if(l)l.classList.toggle('err',!ok);if(!ok&&!bad)bad=i;});return bad;}
