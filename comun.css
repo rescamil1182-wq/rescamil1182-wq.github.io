@@ -32,3 +32,5 @@ body{position:relative}body::after,.pie::after{content:"";position:absolute;poin
 .pie{position:relative}.pie::after{display:none}
 @media (max-width:1000px){body::after{display:none}.pie::after{display:block;top:56px;right:20px;height:64px}}
 .cab nav a{white-space:nowrap}
+
+@media (min-width:1500px){.cab .cw,.pie .cw,body .w,body .max-w-7xl{max-width:min(2100px,87vw)}}@media (min-width:1500px) and (min-height:800px){.cab nav a,.cab .bt{font-size:clamp(15px,.87vw,21px)}}
