@@ -1,5 +1,5 @@
 /* ILIK · Menú y encabezado de las páginas interiores */
-(function(){var c=document.querySelector('.cab');if(!c)return;var b=c.querySelector('.menu'),n=c.querySelector('nav'),u=window.scrollY,m=window.matchMedia('(max-width:1000px)');
+(function(){var c=document.querySelector('.cab');if(!c)return;var b=c.querySelector('.menu'),n=c.querySelector('nav'),u=window.scrollY,m=window.matchMedia('(max-width:1279px)');
 function x(){n.classList.remove('ab');b.setAttribute('aria-expanded','false')}
 b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(n.classList.toggle('ab')))});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('ab')){x();b.focus()}});document.addEventListener('click',function(e){if(!e.target.closest('.cab')){x()}});
