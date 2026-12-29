@@ -57,5 +57,6 @@ Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con ocho años en
 - Inicio, método y servicios: https://ilikanalytics.com/
 - Observatorio: https://ilikanalytics.com/observatorio/
 - Índice Ilik de Precios de Insumos: https://ilikanalytics.com/indice-ilik/
+- Programa para hospitales, qué recibe y qué aporta cada uno: https://ilikanalytics.com/programa/
 - Caso documentado: https://ilikanalytics.com/caso-real/
 - Aviso de privacidad: https://ilikanalytics.com/aviso-de-privacidad.pdf
