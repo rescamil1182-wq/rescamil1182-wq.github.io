@@ -44,14 +44,14 @@ p{text-wrap:pretty;max-width:68ch}p+p{margin-top:12px}
 .tv-track{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.65,0,.35,1)}
 .tv-track i{position:absolute;top:0;bottom:0;display:block;transition:opacity .6s,background-color .6s}
 .g-rest{left:0;width:100%;background:rgba(247,248,250,.2)}
-.g-buy{left:0;width:47.2631%;background:var(--teal);opacity:0}
+.g-buy{left:0;width:46.87%;background:var(--teal);opacity:0}
 .g-over{left:43.0253%;width:4.2378%;background:#E2BE8A;opacity:0}
 .g-rec{left:43.0253%;width:1.3537%;background:var(--amber);opacity:0}
 .tv-card[data-step="1"] .g-buy,.tv-card[data-step="2"] .g-buy,.tv-card[data-step="3"] .g-buy{opacity:1}
 .tv-card[data-step="1"] .g-rest,.tv-card[data-step="2"] .g-rest,.tv-card[data-step="3"] .g-rest{background:rgba(247,248,250,.1)}
 .tv-card[data-step="2"] .g-over,.tv-card[data-step="3"] .g-over{opacity:1}
 .tv-card[data-step="3"] .g-rec{opacity:1}
-.tv-card[data-step="2"] .tv-track{transform:scaleX(2.1158)}
+.tv-card[data-step="2"] .tv-track{transform:scaleX(2.1335)}
 .tv-card[data-step="3"] .tv-track{transform:scaleX(23.5972) translateX(-43.0253%)}
 .tv-lg{display:grid;gap:8px;margin-top:18px;min-height:64px;font-size:14px}
 .tv-lg span{display:flex;align-items:center;gap:10px}.tv-lg span i{width:12px;height:12px;border-radius:2px;flex:none}
@@ -92,16 +92,16 @@ main section h2{font-size:clamp(26px,2.8vw,36px)}main section h3{font-size:20px}
 <span class="k">Caso real anonimizado, farmacia de un hospital privado</span>
 <h1>De <em>$169.9M</em> movidos en Kardex a <em>$2.3M</em> recuperables.</h1>
 <p>Siete meses de compras de farmacia de un hospital privado. Los datos son reales y la institución se mantiene anónima.</p>
-<div class="facts"><div><b>266,330</b><span>renglones revisados</span></div><div><b>9 hojas</b><span>de Kardex, 7 meses</span></div><div><b>47.3%</b><span>del movimiento era compra real</span></div><div><b>0.0%</b><span>de diferencia no explicada</span></div></div>
+<div class="facts"><div><b>266,330</b><span>renglones revisados</span></div><div><b>9 hojas</b><span>de Kardex, 7 meses</span></div><div><b>46.9%</b><span>del movimiento era compra real</span></div><div><b>0.0%</b><span>de diferencia no explicada</span></div></div>
 </div></div>
 <main class="w">
-<section><div class="row"><span class="k">Situación</span><div><h2>El Kardex mezclaba <mark>compra real</mark> con rotación interna.</h2><p>Nadie podía separar ambas sin revisar línea por línea. Sin esa separación, el gasto se sobreestima 2.12 veces y cualquier negociación parte de una cifra equivocada.</p></div></div></section>
+<section><div class="row"><span class="k">Situación</span><div><h2>El Kardex mezclaba <mark>compra real</mark> con rotación interna.</h2><p>Nadie podía separar ambas sin revisar línea por línea. Sin esa separación, el gasto se sobreestima 2.13 veces y cualquier negociación parte de una cifra equivocada.</p></div></div></section>
 <section><div class="row"><span class="k">Enfoque</span><div><h2><mark>Nueve filtros</mark>, cada uno con una condición de salida.</h2><p>Identificar el archivo, medir su calidad, limpiar, declarar lo que falta, clasificar, cruzar con registros, medir en pesos, conciliar y explicar. El total quedó conciliado contra el Kardex original.</p></div></div></section>
 <section class="tour" id="hallazgos"><div class="row"><span class="k">Hallazgos</span><div><h2>Dos hallazgos del caso, con <mark>su evidencia</mark>.</h2></div></div>
 <div class="tv">
 <div class="tv-steps">
 <article class="tv-s on" data-s="0"><span class="k">266,330 renglones en 9 hojas, 7 meses</span><b>$169.9M</b><p>movidos en Kardex. El Kardex mezclaba compra real con rotación interna, y nadie podía separar ambas sin revisar línea por línea.</p></article>
-<article class="tv-s" data-s="1"><span class="k">Hallazgo 1, compra real</span><b>$80.3M</b><p>de $169.9M movidos eran compra real. El 52.7% restante eran traslados entre almacenes, consumo y ajustes.</p><p class="tv-x">Sin esa separación, el gasto se sobreestima 2.12 veces.</p></article>
+<article class="tv-s" data-s="1"><span class="k">Hallazgo 1, compra real</span><b>$79.6M</b><p>de $169.9M movidos eran compra real. El 53.1% restante eran traslados entre almacenes, consumo, ajustes y devoluciones a proveedores.</p><p class="tv-x">Sin esa separación, el gasto se sobreestima 2.13 veces.</p></article>
 <article class="tv-s" data-s="2"><span class="k">Hallazgo 2, dispersión de precio</span><b>$7.2M</b><p>de la compra real parecían sobreprecio.</p></article>
 <article class="tv-s" data-s="3"><span class="k">Hallazgo 2, lo recuperable</span><b>$2.3M</b><p>recuperables de $7.2M que parecían sobreprecio. El resto, $4.9M, fue cambio de precio en el tiempo: inflación, tipo de cambio, desabasto.</p><p class="tv-x">Lo recuperable fue un tercio del exceso (32.5%).</p></article>
 </div>
@@ -126,8 +126,8 @@ var steps=Array.prototype.slice.call(document.querySelectorAll('.tv-s'));
 var N=card.querySelector('.tv-n'),K=card.querySelector('.tv-k'),Z=card.querySelector('.tv-z'),L=card.querySelector('.tv-lg');
 var S=[
  {v:169.9,k:'Movidos en Kardex',z:'Escala ×1',l:[['rgba(247,248,250,.35)','Movimientos en Kardex','$169.9M']]},
- {v:80.3,k:'Compra real',z:'Escala ×1',l:[['#3F7D6E','Compra real','47.3%'],['rgba(247,248,250,.22)','Traslados, consumo y ajustes','52.7%']]},
- {v:7.2,k:'Parecía sobreprecio',z:'Zoom ×2.12<small> · solo compra real</small>',l:[['#3F7D6E','Compra real','$80.3M'],['#E2BE8A','Parecía sobreprecio','$7.2M']]},
+ {v:79.6,k:'Compra real',z:'Escala ×1',l:[['#3F7D6E','Compra real','46.9%'],['rgba(247,248,250,.22)','Traslados, consumo, ajustes y devoluciones','53.1%']]},
+ {v:7.2,k:'Parecía sobreprecio',z:'Zoom ×2.13<small> · solo compra real</small>',l:[['#3F7D6E','Compra real','$79.6M'],['#E2BE8A','Parecía sobreprecio','$7.2M']]},
  {v:2.3,k:'Recuperable',z:'Zoom ×23.6<small> · solo lo que parecía sobreprecio</small>',l:[['#C98A3B','Recuperable','$2.3M'],['#E2BE8A','Cambio de precio en el tiempo','$4.9M']]}];
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,cur=-1,shown=169.9,raf=0;
 function count(to){cancelAnimationFrame(raf);if(reduce){shown=to;N.textContent='$'+to.toFixed(1)+'M';return}
