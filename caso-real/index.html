@@ -92,6 +92,14 @@ main section h2{font-size:clamp(26px,2.8vw,36px)}main section h3{font-size:20px}
 </style>
     <!-- ILIK · Medición con Umami (eventos clave). Configuración en medicion.js -->
     <script src="../medicion.js" defer></script>
+<style>/* Hallazgo 3 · inventario por liberar */
+.inv{scroll-margin-top:90px}.inv .iv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;margin-top:24px}
+.inv .iv b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1;margin-bottom:10px;font-variant-numeric:tabular-nums}.inv .iv .m{font-size:28px;margin-top:26px;margin-bottom:4px}
+.inv figure{background:var(--ink);border-radius:4px;padding:24px}.inv svg{display:block;width:100%;height:auto}.inv .n{font:400 32px var(--serif);fill:#0B1420;text-anchor:middle}.inv .d{font:600 20px var(--sans);fill:#F7F8FA;text-anchor:middle}
+.inv figcaption{font-size:15px;color:#C9DAD5;margin-top:14px}
+@media (max-width:860px){.inv .iv{grid-template-columns:minmax(0,1fr);gap:24px}.inv .iv b{font-size:36px}.inv .iv .m{font-size:26px}.inv figure{padding:16px}}
+@media print{section{padding:14px 0!important}.hero{padding:18px 0!important}.inv .iv{grid-template-columns:1fr 200px;gap:20px;margin-top:6px}.inv .iv b{font-size:17px;margin-bottom:3px}.inv .iv .m{font-size:14px;margin-top:8px}.inv figure{padding:8px}.inv figcaption{font-size:8.5px;margin-top:4px}}
+</style>
 </head><body>
 <header class="cab"><div class="cw"><a href="../" aria-label="Ilik, ir al inicio"><img src="../logo-claro.png" alt="Ilik" width="104" height="79"></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button><nav id="nav" aria-label="Secciones"><a href="../#resolver">Qué resolvemos</a><a href="../caso-real/" aria-current=page>Caso real</a><a href="../#trabajo">Servicios</a><a href="../#metodologia">Método</a><a href="../observatorio/">Observatorio</a><a href="../indice-ilik/">Índice Ilik</a></nav><a class="bt" href="../#contacto" data-cta="interior-header">Conversemos</a></div></header>
 <div class="hero"><div class="w">
@@ -103,7 +111,7 @@ main section h2{font-size:clamp(26px,2.8vw,36px)}main section h3{font-size:20px}
 <main class="w">
 <section><div class="row"><span class="k">Situación</span><div><h2>El Kardex mezclaba <mark>compra real</mark> con rotación interna.</h2><p>Nadie podía separar ambas sin revisar línea por línea. Sin esa separación, el gasto se sobreestima 2.13 veces y cualquier negociación parte de una cifra equivocada.</p></div></div></section>
 <section><div class="row"><span class="k">Enfoque</span><div><h2><mark>Nueve filtros</mark>, cada uno con una condición de salida.</h2><p>Identificar el archivo, medir su calidad, limpiar, declarar lo que falta, clasificar, cruzar con registros, medir en pesos, conciliar y explicar. El total quedó conciliado contra el Kardex original.</p></div></div></section>
-<section class="tour" id="hallazgos"><div class="row"><span class="k">Hallazgos</span><div><h2>Dos hallazgos del caso, con <mark>su evidencia</mark>.</h2></div></div>
+<section class="tour" id="hallazgos"><div class="row"><span class="k">Hallazgos</span><div><h2>Tres hallazgos del caso, con <mark>su evidencia</mark>.</h2></div></div>
 <div class="tv">
 <div class="tv-steps">
 <article class="tv-s on" data-s="0"><span class="k">266,330 renglones en 9 hojas, 7 meses</span><b>$169.9M</b><p>movidos en Kardex. El Kardex mezclaba compra real con rotación interna, y nadie podía separar ambas sin revisar línea por línea.</p></article>
@@ -119,6 +127,9 @@ main section h2{font-size:clamp(26px,2.8vw,36px)}main section h3{font-size:20px}
 <div class="tv-dots"><i></i><i></i><i></i><i></i></div>
 </div></div>
 </div></section>
+<section class="inv" id="inventario"><div class="row"><span class="k">Hallazgo 3, inventario</span><div><h2>El mismo almacén tenía <mark>dos respuestas</mark>.</h2><p>Comparamos lo que había en el almacén con el consumo del hospital. Lo que se puede liberar depende de los días de compra que el hospital decida tener cubiertos.</p></div></div>
+<div class="iv"><div><b>$5.6M a $9.7M</b><p>de inventario por liberar, según se conserven 180 o 60 días de cobertura. Farmacia y finanzas definen los días de cada producto, porque algunos no pueden faltar.</p><b class="m">$2.6M</b><p>en productos que llevaban 90 días o más sin movimiento.</p></div>
+<figure><svg viewBox="0 0 620 330" role="img" aria-label="Inventario por liberar, a escala. 5.6 millones de pesos con 180 días de cobertura y 9.7 millones con 60 días."><defs><radialGradient id="inv-g" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#E2AC62"/><stop offset=".6" stop-color="#C98A3B"/><stop offset="1" stop-color="#8F5F22"/></radialGradient></defs><line x1="30" y1="281" x2="590" y2="281" stroke="#C9DAD5" stroke-opacity=".35"/><circle cx="165" cy="181.2" r="98.8" fill="url(#inv-g)"/><text class="n" x="165" y="191.2">$5.6M</text><text class="d" x="165" y="316">180 días</text><circle cx="435" cy="150.0" r="130.0" fill="url(#inv-g)"/><text class="n" x="435" y="160.0">$9.7M</text><text class="d" x="435" y="316">60 días</text></svg><figcaption>Inventario por liberar según los días de cobertura, a escala. Los montos no se suman entre sí ni con lo recuperable en precio.</figcaption></figure></div></section>
 <section><div class="row"><span class="k">Resultado</span><div><h2>Reconciliación cerrada con <mark>0.0% de diferencia</mark> no explicada.</h2><p>Cuatro preguntas, antes sin respuesta, quedaron con una vía de solución concreta. Lo recuperable se corrige negociando, estandarizando o eligiendo mejor proveedor. Fue un tercio del exceso (32.5%). Lo que es mercado no se suma al ahorro, porque inflaría el resultado.</p>
 <p class="note">Datos reales de un hospital, anonimizados. Es el resultado de un hospital y no una promesa de ahorro. Millones de pesos redondeados. El 32.5% se calcula sobre cifras sin redondear.</p></div></div></section>
 <div class="cta"><h2>¿Cuánto de su gasto es <span class="clave">compra real</span>?</h2><div class="bs"><a class="p" href="../#contacto">Conversemos veinte minutos</a><a class="s" href="#pdf" onclick="window.print();return false;">Guardar o imprimir en PDF</a></div></div>

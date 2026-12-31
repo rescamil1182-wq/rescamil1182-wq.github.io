@@ -35,3 +35,4 @@ body{position:relative}body::after,.pie::after{content:"";position:absolute;poin
 
 @media (min-width:1500px){.cab .cw,.pie .cw,body .w,body .max-w-7xl{max-width:min(2100px,87vw)}}@media (min-width:1500px) and (min-height:800px){.cab nav a,.cab .bt{font-size:clamp(15px,.87vw,21px)}}
 .ceja,.obs-card__tema,main .k,main .kicker{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.13em!important;font-size:clamp(13.5px,.76vw,18px)!important;line-height:1.55}.ceja,#observatorio .obs-card__tema,.obs-card__tema{color:#336A5D}@media (max-width:560px){.ceja,.obs-card__tema,main .k,main .kicker{letter-spacing:.07em!important}}
+@media (max-width:350px){.cab .cw{gap:8px}.cab .bt{padding-left:10px;padding-right:10px;font-size:14px}}
