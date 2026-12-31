@@ -1,6 +1,6 @@
-# Ilik
+# Ilik Analytics
 
-> Ilik es una firma de inteligencia de compras para hospitales privados en México. Hace diagnósticos con los datos de compra del propio hospital, conciliados contra su sistema. Trabaja solo para quien compra, nunca para laboratorios ni distribuidores.
+> Ilik (Ilik Analytics) es una firma de inteligencia de compras para hospitales privados en México. Hace diagnósticos con los datos de compra del propio hospital, conciliados contra su sistema. Trabaja solo para quien compra, nunca para laboratorios ni distribuidores.
 
 Claridad en sus compras. Evidencia en sus decisiones. Ilik significa ver/observar en maya yucateco.
 
@@ -49,7 +49,7 @@ Ricardo Rodríguez Escamilla, fundador de Ilik y estadístico, con ocho años en
 - Teléfono: +52 33 1087 4987
 - WhatsApp: https://wa.me/523310874987
 - LinkedIn de Ilik: https://www.linkedin.com/company/ilikanalytics/
-- LinkedIn del fundador: https://www.linkedin.com/in/ricardo-rodriguez-escamilla-62a6b056/
+- LinkedIn del fundador: https://www.linkedin.com/in/ricardo-rodriguez-escamilla/
 - Sitio: https://ilikanalytics.com/
 
 ## Páginas clave
